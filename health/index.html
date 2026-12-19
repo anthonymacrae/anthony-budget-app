@@ -6,16 +6,16 @@
 <meta name="theme-color" content="#10251f">
 <title>Macrae Health</title>
 <style>
-:root{color-scheme:dark;--bg:#101916;--panel:#1a2822;--ink:#f3f5ef;--muted:#aab8ad;--line:#35483d;--accent:#8bd3a8;--gold:#e4c47c;--danger:#ff9a9a}
+:root{color-scheme:dark;--bg:#101916;--panel:#1a2822;--ink:#f3f5ef;--muted:#aab8ad;--line:#35483d;--accent:#8bd3a8;--gold:#e4c47c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:24px 18px;background:linear-gradient(135deg,#183b2d,#10251f);border-bottom:1px solid var(--line)}
-header h1{margin:0;font: bold 2rem Georgia,serif;color:#f4e7c4}header p{margin:5px 0 0;color:#c6d8ca;font-size:.88rem}
+header h1{margin:0;font:bold 2rem Georgia,serif;color:#f4e7c4}header p{margin:5px 0 0;color:#c6d8ca;font-size:.88rem}
 main{max-width:760px;margin:auto;padding:22px 15px 60px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;margin-bottom:15px}
 h2{margin:0 0 8px;font-size:1.25rem}p{color:var(--muted)}label{display:block;font-size:.85rem;color:var(--muted);margin:13px 0 5px}
 input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:#0e1713;color:var(--ink);font:inherit}
 button{border:0;border-radius:11px;padding:13px 16px;background:var(--accent);color:#10251a;font:700 .95rem system-ui;cursor:pointer;margin:12px 8px 0 0}
-button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:disabled{opacity:.55;cursor:wait}.muted{font-size:.82rem;color:var(--muted)}.status{padding:10px 12px;border-radius:10px;background:#26392e;color:var(--accent);margin-top:12px;white-space:pre-wrap}.hidden{display:none!important}
+button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:wait}
+.muted{font-size:.82rem;color:var(--muted)}.status{padding:10px 12px;border-radius:10px;background:#26392e;color:var(--accent);margin-top:12px;white-space:pre-wrap}.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:#203229;border:1px solid var(--line);border-radius:14px;padding:15px}.tile strong{display:block;color:var(--gold);font-size:1.05rem}.tile span{font-size:.84rem;color:var(--muted)}
 @media(max-width:520px){.grid{grid-template-columns:1fr}header{padding:20px 15px}}
 </style>
@@ -23,18 +23,13 @@ button:disabled{opacity:.55;cursor:wait}.muted{font-size:.82rem;color:var(--mute
 <body>
 <header><h1>Macrae Health</h1><p>Your food, training and progress — together in one place.</p></header>
 <main>
-<section id="setup" class="panel">
-<h2>Connecting your health dashboard</h2>
-<p>The app shell is ready. Secure sign-in will be enabled once the Supabase public project key is added. Your password and database secret are never needed in this page.</p>
-<div class="status" id="setupStatus">Waiting for secure project configuration.</div>
-</section>
 <section id="auth" class="panel">
 <h2>Your private account</h2>
-<p>Use your Gmail address as your sign-in email. You can create your account here once configuration is complete.</p>
+<p>Create your account using your Gmail address. You'll use the same email whenever you sign in.</p>
 <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@gmail.com">
-<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Choose a strong password">
-<button id="signup" disabled>Create account</button><button id="signin" class="secondary" disabled>Sign in</button>
-<div id="authMessage" class="status" role="status">Sign-in is not connected yet.</div>
+<label for="password">Password</label><input id="password" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+<button id="signup">Create account</button><button id="signin" class="secondary">Sign in</button>
+<div id="authMessage" class="status" role="status">Connecting securely…</div>
 </section>
 <section id="dashboard" class="hidden">
 <div class="panel"><h2>Welcome to Macrae Health</h2><p id="userEmail"></p><button id="signout" class="secondary">Sign out</button></div>
@@ -44,16 +39,60 @@ button:disabled{opacity:.55;cursor:wait}.muted{font-size:.82rem;color:var(--mute
 <div class="tile"><strong>Body progress</strong><span>Weight and measurements over time</span></div>
 <div class="tile"><strong>Daily notes</strong><span>Sleep, energy and useful notes</span></div>
 </div>
-<div class="panel"><p>Next we'll connect the diary and workout forms to your private database.</p></div>
+<div class="panel"><p>Your account is connected. Next we'll add the forms for your food diary, workouts and measurements.</p></div>
 </section>
 <p class="muted">Early build · Your existing budget app is separate and remains unchanged.</p>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/*
-  Supabase project URL and publishable/anon key will be configured here.
-  Never put a database password or service_role/secret key in browser code.
-*/
 const SUPABASE_URL = "https://brxzhounjfdzvnknjcrp.supabase.co";
-const SUPABASE_ANON_KEY = "ADD_PUBLIC_PUBLISHABLE_OR_ANON_KEY_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Q-LEihnWW7iDKmU0xROiNg_GdyxyubF";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const authPanel = document.getElementById("auth");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("authMessage");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const signupButton = document.getElementById("signup");
+const signinButton = document.getElementById("signin");
+function say(text){message.textContent=text;}
+function busy(value){signupButton.disabled=value;signinButton.disabled=value;}
+function showDashboard(user){
+  authPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("userEmail").textContent=user.email || "Signed in";
+}
+async function refreshSession(){
+  const {data,error}=await client.auth.getSession();
+  if(error){say(error.message);return;}
+  if(data.session) showDashboard(data.session.user);
+  else say("Ready. Create your account or sign in.");
+}
+signupButton.addEventListener("click",async()=>{
+  const email=emailInput.value.trim(),password=passwordInput.value;
+  if(!email||password.length<8){say("Enter your Gmail address and a password of at least 8 characters.");return;}
+  busy(true);say("Creating your account…");
+  const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.href.split("#")[0]}});
+  busy(false);
+  if(error){say(error.message);return;}
+  if(data.session) showDashboard(data.session.user);
+  else say("Account created. Check your Gmail inbox for the confirmation link, then return here and sign in.");
+});
+signinButton.addEventListener("click",async()=>{
+  const email=emailInput.value.trim(),password=passwordInput.value;
+  if(!email||!password){say("Enter your email address and password.");return;}
+  busy(true);say("Signing in…");
+  const {data,error}=await client.auth.signInWithPassword({email,password});
+  busy(false);
+  if(error){say(error.message);return;}
+  showDashboard(data.user);
+});
+document.getElementById("signout").addEventListener("click",async()=>{
+  const {error}=await client.auth.signOut();
+  if(error){alert(error.message);return;}
+  dashboard.classList.add("hidden");authPanel.classList.remove("hidden");passwordInput.value="";say("You have signed out.");
+});
+client.auth.onAuthStateChange((_event,session)=>{if(session)showDashboard(session.user);});
+refreshSession();
 </script>
 </body></html>
