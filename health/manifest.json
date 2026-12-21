@@ -1,10 +1,10 @@
 {
-  "id": "/health/",
+  "id": "./",
   "name": "Macrae Health",
   "short_name": "Macrae Health",
   "description": "Food, training and body progress tracker",
-  "start_url": "/health/",
-  "scope": "/health/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#10251f",
