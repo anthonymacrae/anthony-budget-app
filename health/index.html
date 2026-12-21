@@ -537,10 +537,15 @@ async function loadDashboard(){
 }
 function foodPhotoClass(entry){
  const name=String(entry.food_name||"").toLowerCase(),meal=String(entry.meal_type||"").toLowerCase();
- if(name.includes("egg"))return "eggs";
- if(name.includes("wrap")||name.includes("chicken"))return "lunch";
- if(name.includes("mexican rice")||name.includes("tuna")||meal==="dinner")return "dinner";
- if(name.includes("porridge")||name.includes("oatmeal")||(meal==="breakfast"&&name.includes("yoghurt")))return "breakfast";
+ // Match the dish first, then use the closest meal photo for single-food entries.
+ if(/egg|omelette/.test(name))return "eggs";
+ if(/mexican rice|tuna|sardine|rice pack/.test(name))return "dinner";
+ if(/wrap|chicken breast|chicken meal|cottage cheese/.test(name))return "lunch";
+ if(/porridge|oatmeal|banana|peanut butter|protein yoghurt|protein yogurt/.test(name))return "breakfast";
+ if(meal==="breakfast")return "breakfast";
+ if(meal==="lunch")return "lunch";
+ if(meal==="dinner")return "dinner";
+ if(meal==="snack"&&/fruit|apple|orange|banana|yoghurt|yogurt/.test(name))return "breakfast";
  return "generic";
 }
 function foodMealMark(entry){
