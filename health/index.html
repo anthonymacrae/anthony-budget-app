@@ -41,6 +41,35 @@ button:active{transform:scale(.98)}button.secondary{background:#1b3023;color:#e7
 @media(min-width:700px){main{padding-top:24px}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:22px}#dashboard{padding:23px}}
 @media(max-width:520px){header{padding:21px 17px 19px}header p{max-width:330px;font-size:.84rem}.fields{grid-template-columns:1fr}.tilegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}main{padding:13px 11px 85px}.panel{padding:15px;border-radius:17px}.tabs{margin-left:0;margin-right:0;padding-top:8px}.tabs button{padding:9px 13px}#dashboard{padding:16px}#dashboardTiles .tile{padding:12px;min-height:108px}#dashboardTiles .tile strong{font-size:1.28rem}#app>.panel:first-child{padding:15px}#app>.panel:first-child h2{font-size:1.02rem}}
 @media(max-width:360px){.tilegrid{grid-template-columns:1fr}#signout{padding:9px 10px}}\n</style>
+
+<style>
+/* Accessibility and visual hierarchy refinement */
+:root{color-scheme:dark;--ink:#f3f5ef;--muted:#bdc9c0;--gold:#ead39a;--accent:#a8dfb9}
+html,body{color:#f3f5ef!important}
+body{background-color:#0b1511}
+main, #app, .panel, .tabpanel, .tile, .entry, #userEmail{color:#f3f5ef!important}
+.panel p,.tabpanel p,.tile span,.muted,.entry p,#dashboardDate{color:#bdc9c0!important}
+.panel h2,.tabpanel h2{color:#f0dfb4!important}
+.tile strong,.entry strong{color:#ead39a!important}
+.tile{background:linear-gradient(145deg,#20382a,#182b20)!important}
+#app>.panel:first-child{background:linear-gradient(115deg,#1b3827,#14291d)!important}
+#app>.panel:first-child .muted{color:#c6d3c9!important}
+.tabs{background:linear-gradient(#0b1511 82%,transparent)!important}
+.tabs button{color:#dce6dd!important}
+.tabs button.active{color:#102419!important}
+button.secondary{color:#edf3ed!important}
+input,select,textarea{color:#f3f5ef!important}
+.status{color:#b9edc7!important}
+#dashboard h3,.tabpanel h3{color:#e4cd91!important}
+#proteinTrend span{color:#bdc9c0!important}
+#weightTrendNote{color:#bdc9c0!important}
+@media(max-width:520px){
+  .panel{box-shadow:0 8px 22px rgba(0,0,0,.16)}
+  #dashboardTiles .tile span:last-child{color:#c3d0c7!important}
+  #dashboardTiles .tile strong{font-size:1.32rem}
+}
+</style>
+
 </head>
 <body>
 <header><h1>Macrae Health</h1><p>Your food, training and progress — together in one place.</p></header>
