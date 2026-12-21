@@ -1,4 +1,4 @@
-const CACHE_NAME = 'macrae-health-v14';
+const CACHE_NAME = 'macrae-health-v15';
 const FILES_TO_CACHE = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png'];
 
 self.addEventListener('install', event => {
