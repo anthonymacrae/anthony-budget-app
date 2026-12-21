@@ -363,6 +363,24 @@ main{max-width:960px!important;padding-top:20px!important}
 .exercise-record>strong{display:block;font-size:.96rem;color:#f0dfb4!important}
 @media(max-width:520px){.exercise-photo{height:158px}}
 </style>
+
+<style>
+/* V19 — premium food journal cards */
+.food-entry{padding:0!important;overflow:hidden!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(37,67,48,.96),rgba(12,30,20,.98))!important;border:1px solid rgba(222,207,164,.2)!important;box-shadow:inset 0 1px rgba(255,255,255,.09),0 14px 28px rgba(0,0,0,.22)!important}
+.food-photo{height:176px!important;position:relative;display:flex;align-items:flex-end;justify-content:flex-start;background-size:cover!important;background-position:center 48%!important;border-bottom:1px solid rgba(231,216,176,.24)!important}
+.food-photo:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(0deg,rgba(5,17,10,.62),transparent 90%);pointer-events:none}
+.food-photo-generic{background:radial-gradient(ellipse at 50% 40%,rgba(207,180,117,.24),transparent 42%),linear-gradient(135deg,#304b36,#10251a 70%,#08170f)!important}
+.food-photo-mark{position:relative;z-index:1;margin:0 0 13px 17px;font-size:3.1rem;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
+.food-photo-caption{position:absolute;z-index:1;right:14px;bottom:14px;font-size:.58rem;letter-spacing:.16em;color:#f0dfb4;font-weight:800}
+.food-entry-content{padding:14px 15px 15px}
+.food-entry-top{margin:0 0 8px!important}
+.food-entry .food-portion{margin:9px 0 12px!important}
+.food-entry .macro-row{margin:0 0 12px!important;padding:11px 7px!important;background:rgba(5,18,10,.42)!important;border:1px solid rgba(220,231,207,.1)!important;border-radius:13px!important}
+.food-entry .actions{margin:0!important;padding-top:2px}
+.food-entry .food-entry-title strong{font-size:.94rem;letter-spacing:.01em}
+.food-entry .meal-icon{box-shadow:inset 0 1px rgba(255,255,255,.15),0 5px 12px rgba(0,0,0,.2)}
+@media(max-width:520px){.food-photo{height:162px!important}.food-entry-content{padding:12px}}
+</style>
 </head>
 <body>
 <header><h1>Macrae Health</h1><p>Your food, training and progress — together in one place.</p></header>
@@ -517,7 +535,24 @@ async function loadDashboard(){
  $("proteinTrend").innerHTML=days.map((day,i)=>{const h=Math.max(3,totals[i]/max*100);return `<div style="display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;height:125px"><span style="font-size:.68rem;color:var(--muted)">${Math.round(totals[i])}g</span><div title="${day}: ${Math.round(totals[i])}g" style="width:100%;max-width:34px;height:${h}px;min-height:3px;border-radius:7px 7px 2px 2px;background:${day===todayKey?"var(--gold)":"var(--accent)"}"></div><span style="font-size:.68rem;color:var(--muted)">${new Date(day+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"})}</span></div>`}).join("");
  const activity=[];if(todayFoods.length)activity.push(`<p><strong>Food today:</strong> ${todayFoods.length} entries recorded.</p>`);if(sessions.length)activity.push(`<p><strong>Training this week:</strong> ${sessions.map(x=>esc(x.workout_name)).join(", ")}.</p>`);if(metrics.length)activity.push(`<p><strong>Last weigh-in:</strong> ${metrics[0].measurement_date}.</p>`);$("dashActivity").innerHTML=activity.length?activity.join(""):"No recent activity yet. Add a meal, workout or measurement and it’ll appear here.";
 }
-async function loadFood(){const {data,error}=await db.from("food_entries").select("*").order("entry_date",{ascending:false}).order("created_at",{ascending:false}).limit(50);if(error){$("foodList").textContent=error.message;return} $("foodList").innerHTML=data.length?data.map(x=>{const meal=String(x.meal_type||"").toLowerCase();const name=String(x.food_name||"").toLowerCase();const photo=meal==="breakfast"||name.includes("banana")||name.includes("porridge")?"breakfast":meal==="lunch"?"lunch":meal==="dinner"?"dinner":name.includes("egg")?"eggs":"breakfast";return `<div class="entry food-entry"><div class="food-photo food-photo-${photo}" role="img" aria-label="Food photograph for ${esc(x.food_name)}"></div><div class="food-entry-top"><span class="meal-icon">${({Breakfast:"☀",Lunch:"◒",Dinner:"◐",Snack:"✧",Drink:"◉"})[x.meal_type]||"◈"}</span><div class="food-entry-title"><strong>${esc(x.food_name)}</strong><span class="meal-tag">${esc(x.meal_type||"Meal")}</span></div><span class="food-date">${esc(x.entry_date)}</span></div><p class="food-portion">${esc(x.quantity||"Portion not specified")}</p><div class="macro-row"><span><b>${x.calories??"—"}</b> kcal</span><span><b>${x.protein_g??"—"}g</b> protein</span><span><b>${x.carbs_g??"—"}g</b> carbs</span><span><b>${x.fat_g??"—"}g</b> fat</span></div>${x.notes?`<p>${esc(x.notes)}</p>`:""}<div class="actions"><button class="secondary" data-edit-food="${x.id}">Edit</button><button class="danger" data-delete-food="${x.id}">Delete</button></div></div>`}).join(""):"No food entries yet."}
+function foodPhotoClass(entry){
+ const name=String(entry.food_name||"").toLowerCase(),meal=String(entry.meal_type||"").toLowerCase();
+ if(name.includes("egg"))return "eggs";
+ if(name.includes("wrap")||name.includes("chicken"))return "lunch";
+ if(name.includes("mexican rice")||name.includes("tuna")||meal==="dinner")return "dinner";
+ if(name.includes("porridge")||name.includes("oatmeal")||(meal==="breakfast"&&name.includes("yoghurt")))return "breakfast";
+ return "generic";
+}
+function foodMealMark(entry){
+ const n=String(entry.food_name||"").toLowerCase();
+ if(n.includes("banana"))return "🍌";
+ if(n.includes("egg"))return "🥚";
+ if(n.includes("chicken")||n.includes("wrap"))return "🍗";
+ if(n.includes("tuna")||n.includes("rice"))return "🍚";
+ if(n.includes("porridge")||n.includes("oatmeal"))return "🥣";
+ return ({Breakfast:"☀",Lunch:"◒",Dinner:"◐",Snack:"✧",Drink:"◉"})[entry.meal_type]||"◈";
+}
+async function loadFood(){const {data,error}=await db.from("food_entries").select("*").order("entry_date",{ascending:false}).order("created_at",{ascending:false}).limit(50);if(error){$("foodList").textContent=error.message;return} $("foodList").innerHTML=data.length?data.map(x=>{const photo=foodPhotoClass(x);return `<div class="entry food-entry"><div class="food-photo food-photo-${photo}" role="img" aria-label="${photo==="generic"?"Illustrated food marker for":"Food photograph for"} ${esc(x.food_name)}">${photo==="generic"?`<span class="food-photo-mark">${foodMealMark(x)}</span><span class="food-photo-caption">MACRAE HEALTH · FOOD DIARY</span>`:""}</div><div class="food-entry-content"><div class="food-entry-top"><span class="meal-icon">${foodMealMark(x)}</span><div class="food-entry-title"><strong>${esc(x.food_name)}</strong><span class="meal-tag">${esc(x.meal_type||"Meal")}</span></div><span class="food-date">${esc(x.entry_date)}</span></div><p class="food-portion">${esc(x.quantity||"Portion not specified")}</p><div class="macro-row"><span><b>${x.calories??"—"}</b> kcal</span><span><b>${x.protein_g??"—"}g</b> protein</span><span><b>${x.carbs_g??"—"}g</b> carbs</span><span><b>${x.fat_g??"—"}g</b> fat</span></div>${x.notes?`<p>${esc(x.notes)}</p>`:""}<div class="actions"><button class="secondary" data-edit-food="${x.id}">Edit</button><button class="danger" data-delete-food="${x.id}">Delete</button></div></div></div>`}).join(""):"No food entries yet."}
 function exercisePhoto(name){
  const n=String(name||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const photos=[
