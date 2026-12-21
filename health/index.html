@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10251f">
+<link rel="manifest" href="./manifest.json">
 <title>Macrae Health</title>
 <style>
 :root{color-scheme:dark;--bg:#101916;--panel:#1a2822;--ink:#f3f5ef;--muted:#aab8ad;--line:#35483d;--accent:#8bd3a8;--gold:#e4c47c;--danger:#e99b91}
@@ -124,5 +125,13 @@ if(d.deleteExercise&&confirm("Delete this exercise?")){await requireOk(await db.
 if(d.editSession){const x=await requireOk(await db.from("workout_sessions").select("*").eq("id",d.editSession).single());Object.entries({sessionId:x.id,workoutDate:x.workout_date,workoutName:x.workout_name,duration:x.duration_minutes,sessionNotes:x.notes}).forEach(([k,v])=>$(k).value=v??"");$("sessionSave").textContent="Update workout";$("sessionCancel").classList.remove("hidden");$("workouts").scrollIntoView({behavior:"smooth"})}
 if(d.deleteSession&&confirm("Delete this workout and all its exercises?")){await requireOk(await db.from("workout_exercises").delete().eq("session_id",d.deleteSession));await requireOk(await db.from("workout_sessions").delete().eq("id",d.deleteSession));await loadWorkouts()}
 }catch(err){alert("That action could not be completed: "+errorText(err))}});
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+      .catch(error => console.error("Macrae Health service worker registration failed:", error));
+  });
+}
 </script>
 </body></html>
