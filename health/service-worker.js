@@ -1,5 +1,5 @@
-const CACHE_NAME = 'macrae-health-v2';
-const FILES_TO_CACHE = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'macrae-health-v3';
+const FILES_TO_CACHE = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE)));
