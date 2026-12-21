@@ -1,5 +1,5 @@
-const CACHE_NAME = 'macrae-health-v19';
-const FILES_TO_CACHE = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './assets/calf-press.jpg', './assets/dumbbell-shoulder-press.jpg', './assets/incline-barbell-press(1).jpg', './assets/leg-extensions(1).jpg', './assets/leg-press(1).jpg', './assets/low-to-high-cable-fly(1).jpg', './assets/pec-fly-machine(1).jpg'];
+const CACHE_NAME = 'macrae-health-v20';
+const FILES_TO_CACHE = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './assets/calf-press.jpg', './assets/dumbbell-shoulder-press.jpg', './assets/incline-barbell-press(1).jpg', './assets/leg-extensions(1).jpg', './assets/leg-press(1).jpg', './assets/low-to-high-cable-fly(1).jpg', './assets/pec-fly-machine(1).jpg', './assets/breakfast-oatmeal-banana-peanut-butter.jpg', './assets/snack-hard-boiled-eggs.jpg', './assets/lunch-chicken-protein-wraps.jpg', './assets/dinner-mexican-rice-tuna.jpg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE)));
