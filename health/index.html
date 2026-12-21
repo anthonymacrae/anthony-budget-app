@@ -10,36 +10,37 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <link rel="manifest" href="./manifest.json">
 <title>Macrae Health</title>
-<style>
-:root{color-scheme:dark;--bg:#0b120f;--panel:#141f19;--ink:#f5f5ef;--muted:#a6b3a8;--line:#2c4034;--accent:#9bd6ae;--gold:#d8bd7a;--danger:#e99b91;--surface:#1a2a20;--shadow:0 14px 34px rgba(0,0,0,.22)}
+<style>\n:root{color-scheme:dark;--bg:#0b1511;--panel:#14231b;--ink:#f4f6ef;--muted:#a9b8ad;--line:rgba(190,218,195,.14);--accent:#a8dfb9;--gold:#e0c98e;--danger:#e99b91;--shadow:0 12px 32px rgba(0,0,0,.18)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 85% -10%,rgba(92,139,105,.18),transparent 42%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.01em}
-header{position:relative;overflow:hidden;padding:28px 20px 25px;background:linear-gradient(125deg,#1d3b2b 0%,#10251c 58%,#172b20 100%);border-bottom:1px solid #45634e}
-header:after{content:"";position:absolute;width:230px;height:230px;right:-75px;top:-105px;border:1px solid rgba(216,189,122,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(216,189,122,.035),0 0 0 38px rgba(216,189,122,.025)}
-header h1{position:relative;z-index:1;margin:0;font:700 clamp(2rem,7vw,2.6rem)/1.1 Georgia,serif;letter-spacing:.015em;color:#f0dfb4}
-header p{position:relative;z-index:1;margin:8px 0 0;color:#c7d7ca;font-size:.9rem;letter-spacing:.04em}
-main{max-width:900px;margin:auto;padding:20px 15px 90px}
-.panel{background:linear-gradient(145deg,rgba(25,40,31,.98),rgba(17,29,22,.98));border:1px solid var(--line);border-radius:20px;padding:19px;margin-bottom:15px;box-shadow:var(--shadow)}
-h2{margin:0 0 7px;font-size:1.17rem;letter-spacing:-.02em}h3{font-size:.91rem;margin:0 0 8px;color:var(--gold);letter-spacing:.075em;text-transform:uppercase}
-p{color:var(--muted);margin:7px 0 12px}label{display:block;font-size:.78rem;font-weight:650;letter-spacing:.035em;color:#bdc9be;margin:13px 0 6px}
-input,select,textarea{width:100%;padding:12px 13px;border:1px solid #344b3b;border-radius:12px;background:#0c1711;color:var(--ink);font:inherit;outline:none;transition:border-color .18s,box-shadow .18s}
+body{margin:0;background:radial-gradient(ellipse at 90% 0%,rgba(105,157,119,.13),transparent 34%),linear-gradient(180deg,#0d1b14 0,#0a120e 55%,#0b1511 100%);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:0}
+header{position:relative;overflow:hidden;padding:23px 20px 22px;background:linear-gradient(115deg,#1d3b2b 0%,#142c20 56%,#102219 100%);border-bottom:1px solid rgba(191,220,192,.18)}
+header:after{content:"";position:absolute;width:210px;height:210px;right:-95px;top:-125px;border:1px solid rgba(224,201,142,.2);border-radius:50%;box-shadow:0 0 0 18px rgba(224,201,142,.035),0 0 0 38px rgba(224,201,142,.025)}
+header h1{position:relative;z-index:1;margin:0;font:700 clamp(1.9rem,6vw,2.35rem)/1.12 Georgia,serif;letter-spacing:.005em;color:#f0dfb4}
+header p{position:relative;z-index:1;margin:7px 0 0;color:#c5d6c9;font-size:.88rem;letter-spacing:.01em}
+main{max-width:900px;margin:auto;padding:18px 16px 90px}
+.panel{background:linear-gradient(145deg,rgba(23,41,30,.97),rgba(17,31,23,.98));border:1px solid var(--line);border-radius:19px;padding:19px;margin-bottom:15px;box-shadow:var(--shadow)}
+h2{margin:0 0 6px;font-size:1.12rem;letter-spacing:-.025em;font-weight:720}h3{font-size:.75rem;margin:0 0 10px;color:var(--gold);letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+p{color:var(--muted);margin:7px 0 12px}label{display:block;font-size:.78rem;font-weight:650;letter-spacing:.02em;color:#bdc9be;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #344b3b;border-radius:12px;background:#0d1912;color:var(--ink);font:inherit;outline:none;transition:border-color .18s,box-shadow .18s}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(155,214,174,.12)}
 textarea{min-height:82px;resize:vertical}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
-button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,#b4e2bf,#82c79b);color:#102419;font:750 .86rem system-ui;cursor:pointer;margin:11px 7px 0 0;box-shadow:0 5px 14px rgba(89,155,108,.13);transition:transform .15s,filter .15s}
-button:active{transform:scale(.98)}button.secondary{background:#1c3024;color:#e7eee7;border:1px solid #3a5542;box-shadow:none}button.danger{background:transparent;color:var(--danger);border:1px solid #744b45;box-shadow:none}button:disabled{opacity:.55;cursor:wait}
+button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,#b8e6c4,#8bcfa2);color:#102419;font:750 .86rem system-ui;cursor:pointer;margin:11px 7px 0 0;box-shadow:0 5px 14px rgba(89,155,108,.13);transition:transform .15s,filter .15s}
+button:active{transform:scale(.98)}button.secondary{background:#1b3023;color:#e7eee7;border:1px solid #3a5542;box-shadow:none}button.danger{background:transparent;color:var(--danger);border:1px solid #744b45;box-shadow:none}button:disabled{opacity:.55;cursor:wait}
 .muted{font-size:.8rem;color:var(--muted)}.status{padding:11px 13px;border-radius:12px;background:#20372a;border:1px solid #365a40;color:var(--accent);margin-top:13px;white-space:pre-wrap}.hidden{display:none!important}
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:7px;overflow-x:auto;padding:9px 2px 13px;margin:0 -2px 5px;background:linear-gradient(var(--bg) 78%,transparent);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs button{white-space:nowrap;flex:0 0 auto;margin:0;background:#17271d;color:#c5d2c7;border:1px solid #304637;box-shadow:none;padding:10px 14px;border-radius:999px;font-size:.8rem}.tabs button.active{background:var(--accent);border-color:var(--accent);color:#102419}
-.entry{padding:15px 0;border-top:1px solid var(--line)}.entry:first-child{border-top:0}.entry strong{color:var(--gold);font-weight:700}.entry p{margin:4px 0;font-size:.86rem}.actions{display:flex;flex-wrap:wrap;gap:6px}.actions button{font-size:.76rem;padding:8px 11px;margin:7px 4px 0 0;border-radius:10px}
-.tilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:linear-gradient(145deg,#20372a,#18291f);border:1px solid #385340;border-radius:15px;padding:14px}.tile strong{display:block;color:var(--gold)}.tile span{font-size:.8rem;color:var(--muted)}
-#app>.panel:first-child{background:linear-gradient(120deg,#1b3525,#14251b);border-color:#45634c}
-#app>.panel:first-child h2{font:700 1.35rem Georgia,serif;color:#f0dfb4}
-#auth{max-width:520px;margin:24px auto}#auth h2{font:700 1.45rem Georgia,serif;color:#f0dfb4}
-#backupPanel{border-style:dashed;background:#111d16}.tabpanel>h2{font:700 1.35rem Georgia,serif;color:#f0dfb4}.tabpanel>p{font-size:.87rem}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:9px 2px 13px;margin:0 -2px 7px;background:linear-gradient(var(--bg) 82%,transparent);scrollbar-width:none;scroll-snap-type:x proximity}.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;flex:0 0 auto;margin:0;background:#17271d;color:#c5d2c7;border:1px solid #304637;box-shadow:none;padding:9px 14px;border-radius:999px;font-size:.79rem;scroll-snap-align:start}.tabs button.active{background:var(--accent);border-color:var(--accent);color:#102419}
+.entry{padding:15px 0;border-top:1px solid var(--line)}.entry strong{color:var(--gold);font-weight:700}.entry p{margin:4px 0;font-size:.86rem}.actions{display:flex;flex-wrap:wrap;gap:6px}.actions button{font-size:.76rem;padding:8px 11px;margin:7px 4px 0 0;border-radius:10px}
+.tilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{position:relative;overflow:hidden;background:linear-gradient(145deg,#20382a,#182b20);border:1px solid rgba(177,215,184,.17);border-radius:15px;padding:14px;min-width:0}.tile strong{display:block;color:var(--gold);font-size:1.45rem;line-height:1.25;margin:5px 0 3px;font-weight:750;letter-spacing:-.035em}.tile span{font-size:.77rem;color:var(--muted);line-height:1.4}.tile span:first-child{display:block;color:#c1d0c4;font-size:.76rem;font-weight:650}
+#app>.panel:first-child{background:linear-gradient(115deg,#1b3827,#14291d);border-color:rgba(177,215,184,.22);padding:17px 18px}
+#app>.panel:first-child>div{min-width:0}#app>.panel:first-child h2{font:700 1.13rem/1.25 Georgia,serif;color:#f0dfb4;margin-bottom:5px}#app>.panel:first-child .muted{overflow-wrap:anywhere}#signout{white-space:nowrap;flex:0 0 auto;padding:10px 14px;margin:0}
+#dashboard{padding:19px}#dashboard>h2{font:700 1.3rem/1.25 Georgia,serif;color:#f0dfb4}#dashboardDate{font-size:.84rem;margin:5px 0 16px}
+#dashboardTiles .tile{min-height:112px}#dashboardTiles .tile:nth-child(2){min-height:126px}
+#auth{max-width:520px;margin:24px auto}#auth h2{font:700 1.4rem Georgia,serif;color:#f0dfb4}
+#backupPanel{border-style:dashed;background:#111d16}.tabpanel>h2{font:700 1.3rem Georgia,serif;color:#f0dfb4}.tabpanel>p{font-size:.87rem}
 #foodList,#workoutList,#metricsList,#notesList{margin-top:8px}
-@media(min-width:700px){main{padding-top:25px}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:22px}}
-@media(max-width:520px){header{padding:24px 17px 21px}.fields,.tilegrid{grid-template-columns:1fr}main{padding:14px 11px 85px}.panel{padding:16px;border-radius:17px}.tabs{margin-left:-1px;margin-right:-1px}.tabs button{padding:9px 13px}}
-</style>
+@media(min-width:700px){main{padding-top:24px}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:22px}#dashboard{padding:23px}}
+@media(max-width:520px){header{padding:21px 17px 19px}header p{max-width:330px;font-size:.84rem}.fields{grid-template-columns:1fr}.tilegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}main{padding:13px 11px 85px}.panel{padding:15px;border-radius:17px}.tabs{margin-left:0;margin-right:0;padding-top:8px}.tabs button{padding:9px 13px}#dashboard{padding:16px}#dashboardTiles .tile{padding:12px;min-height:108px}#dashboardTiles .tile strong{font-size:1.28rem}#app>.panel:first-child{padding:15px}#app>.panel:first-child h2{font-size:1.02rem}}
+@media(max-width:360px){.tilegrid{grid-template-columns:1fr}#signout{padding:9px 10px}}\n</style>
 </head>
 <body>
 <header><h1>Macrae Health</h1><p>Your food, training and progress — together in one place.</p></header>
