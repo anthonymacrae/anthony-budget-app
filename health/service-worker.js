@@ -1,4 +1,4 @@
-const CACHE_NAME = 'macrae-health-v18';
+const CACHE_NAME = 'macrae-health-v19';
 const FILES_TO_CACHE = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './assets/calf-press.jpg', './assets/dumbbell-shoulder-press.jpg', './assets/incline-barbell-press(1).jpg', './assets/leg-extensions(1).jpg', './assets/leg-press(1).jpg', './assets/low-to-high-cable-fly(1).jpg', './assets/pec-fly-machine(1).jpg'];
 
 self.addEventListener('install', event => {
