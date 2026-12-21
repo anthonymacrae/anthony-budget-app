@@ -65,6 +65,13 @@ button:active{transform:scale(.98)}button.secondary{background:#1c3024;color:#e7
 <div class="tile"><span>Latest weight</span><strong id="dashWeight">— kg</strong><span id="dashWeightNote">Add a measurement to begin tracking</span></div>
 </div>
 <div style="margin-top:22px"><h3>Protein · last 7 days</h3><div id="proteinTrend" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;min-height:125px"></div><p class="muted">Daily totals from entries with protein values recorded. The 180g line is your current daily reference.</p></div>
+<div style="margin-top:22px"><h3>Weight trend</h3><div id="weightChart" style="min-height:150px;overflow:hidden"><p class="muted">Add weigh-ins to build your chart.</p></div><p id="weightTrendNote" class="muted">Your last 12 recorded weigh-ins will appear here.</p></div>
+<div style="margin-top:22px"><h3>Last 7 days · weekly summary</h3><div class="tilegrid">
+<div class="tile"><span>Average protein / day</span><strong id="weekProtein">— g</strong><span id="weekProteinNote">Across days with food logged</span></div>
+<div class="tile"><span>Days at protein goal</span><strong id="weekGoalDays">— / 7</strong><span>Daily reference: 180g</span></div>
+<div class="tile"><span>Average calories / day</span><strong id="weekCalories">— kcal</strong><span id="weekCaloriesNote">Across days with food logged</span></div>
+<div class="tile"><span>Training sessions</span><strong id="weekSessions">—</strong><span id="weekMinutes">Minutes trained: —</span></div>
+</div><p class="muted">Weekly averages use days where at least one food entry was logged, so unrecorded days aren't counted as zero.</p></div>
 <div style="margin-top:20px"><h3>Latest activity</h3><div id="dashActivity" class="muted">Loading your latest records…</div></div>
 </section>
 <section id="food" class="panel tabpanel hidden">
@@ -127,7 +134,7 @@ async function loadDashboard(){
  const [foodR,workR,metricR]=await Promise.all([
   db.from("food_entries").select("entry_date,food_name,calories,protein_g").gte("entry_date",startKey).lte("entry_date",todayKey),
   db.from("workout_sessions").select("workout_date,workout_name,duration_minutes").gte("workout_date",(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)})()).lte("workout_date",todayKey),
-  db.from("body_metrics").select("measurement_date,weight_kg").not("weight_kg","is",null).order("measurement_date",{ascending:false}).limit(2)
+  db.from("body_metrics").select("measurement_date,weight_kg").not("weight_kg","is",null).order("measurement_date",{ascending:false}).limit(12)
  ]);
  const err=[foodR,workR,metricR].find(x=>x.error);if(err){$("dashActivity").textContent="Dashboard could not load: "+err.error.message;return}
  const foods=foodR.data||[],todayFoods=foods.filter(x=>x.entry_date===todayKey);
@@ -135,10 +142,26 @@ async function loadDashboard(){
  $("dashCalories").textContent=Math.round(kcal).toLocaleString()+" kcal";$("dashCaloriesNote").textContent=todayFoods.length+" food entr"+(todayFoods.length===1?"y":"ies")+" logged · no calorie target set";
  $("dashProtein").textContent=Math.round(protein)+" g";$("proteinBar").style.width=Math.min(100,protein/180*100)+"%";$("dashProteinNote").textContent=Math.round(protein/180*100)+"% of 180g daily goal";
  const sessions=workR.data||[];$("dashWorkouts").textContent=String(sessions.length);$("dashWorkoutNote").textContent=sessions.reduce((a,x)=>a+(Number(x.duration_minutes)||0),0)+" training minutes logged";
- const metrics=metricR.data||[];if(metrics.length){$("dashWeight").textContent=Number(metrics[0].weight_kg).toFixed(1)+" kg";if(metrics.length>1){const diff=Number(metrics[0].weight_kg)-Number(metrics[1].weight_kg);$("dashWeightNote").textContent=(diff>0?"+":"")+diff.toFixed(1)+" kg since previous entry ("+metrics[1].measurement_date+")"}else $("dashWeightNote").textContent="First recorded measurement"}
- else{$("dashWeight").textContent="— kg";$("dashWeightNote").textContent="Add a measurement to begin tracking"}
+ const metrics=metricR.data||[];if(metrics.length){$("dashWeight").textContent=Number(metrics[0].weight_kg).toFixed(1)+" kg";if(metrics.length>1){const diff=Number(metrics[0].weight_kg)-Number(metrics[1].weight_kg);$("dashWeightNote").textContent=(diff>0?"+":"")+diff.toFixed(1)+" kg since previous entry ("+metrics[1].measurement_date+")"}else $("dashWeightNote").textContent="First recorded measurement"}else{$("dashWeight").textContent="— kg";$("dashWeightNote").textContent="Add a measurement to begin tracking"}
+ const chronological=[...metrics].reverse();
+ if(chronological.length>=2){
+  const vals=chronological.map(x=>Number(x.weight_kg)),lo=Math.min(...vals),hi=Math.max(...vals),range=Math.max(hi-lo,.5),w=320,h=118,pad=16;
+  const pts=vals.map((v,i)=>({x:pad+i*(w-2*pad)/(vals.length-1),y:h-pad-(v-lo)/range*(h-2*pad),v,date:chronological[i].measurement_date}));
+  const poly=pts.map(p=>p.x+","+p.y).join(" ");
+  $("weightChart").innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Weight trend from ${pts[0].date} to ${pts[pts.length-1].date}" style="width:100%;height:auto;max-height:180px;overflow:visible"><line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#45634e" stroke-width="1"/><polyline points="${poly}" fill="none" stroke="#9bd6ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#d8bd7a"><title>${p.date}: ${p.v.toFixed(1)} kg</title></circle>`).join("")}</svg><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:.7rem"><span>${pts[0].date}</span><span>${pts[pts.length-1].date}</span></div>`;
+  const change=vals[vals.length-1]-vals[0];$("weightTrendNote").textContent="Change across these "+vals.length+" weigh-ins: "+(change>0?"+":"")+change.toFixed(1)+" kg. Look at the longer trend, not individual daily fluctuations.";
+ }else{$("weightChart").innerHTML="<p class='muted'>Record at least two weigh-ins to see your weight trend.</p>";$("weightTrendNote").textContent="Your recorded weigh-ins will build this chart over time."}
  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10))}
  const totals=days.map(day=>foods.filter(x=>x.entry_date===day).reduce((a,x)=>a+(Number(x.protein_g)||0),0));const max=Math.max(180,...totals,1);
+ const loggedDays=days.filter(day=>foods.some(x=>x.entry_date===day));const loggedCount=loggedDays.length;
+ const proteinByDay=loggedDays.map(day=>foods.filter(x=>x.entry_date===day).reduce((a,x)=>a+(Number(x.protein_g)||0),0));
+ const caloriesByDay=loggedDays.map(day=>foods.filter(x=>x.entry_date===day).reduce((a,x)=>a+(Number(x.calories)||0),0));
+ const avg=(arr)=>arr.length?Math.round(arr.reduce((a,v)=>a+v,0)/arr.length):null;
+ const avgP=avg(proteinByDay),avgK=avg(caloriesByDay),goalDays=proteinByDay.filter(v=>v>=180).length;
+ $("weekProtein").textContent=avgP===null?"— g":avgP+" g";$("weekProteinNote").textContent=loggedCount? "Average across "+loggedCount+" logged day"+(loggedCount===1?"":"s"):"No food logged this week";
+ $("weekGoalDays").textContent=loggedCount?goalDays+" / "+loggedCount:"— / 7";
+ $("weekCalories").textContent=avgK===null?"— kcal":avgK.toLocaleString()+" kcal";$("weekCaloriesNote").textContent=loggedCount?"Average across "+loggedCount+" logged day"+(loggedCount===1?"":"s"):"No food logged this week";
+ $("weekSessions").textContent=String(sessions.length);$("weekMinutes").textContent="Minutes trained: "+sessions.reduce((a,x)=>a+(Number(x.duration_minutes)||0),0);
  $("proteinTrend").innerHTML=days.map((day,i)=>{const h=Math.max(3,totals[i]/max*100);return `<div style="display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;height:125px"><span style="font-size:.68rem;color:var(--muted)">${Math.round(totals[i])}g</span><div title="${day}: ${Math.round(totals[i])}g" style="width:100%;max-width:34px;height:${h}px;min-height:3px;border-radius:7px 7px 2px 2px;background:${day===todayKey?"var(--gold)":"var(--accent)"}"></div><span style="font-size:.68rem;color:var(--muted)">${new Date(day+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"})}</span></div>`}).join("");
  const activity=[];if(todayFoods.length)activity.push(`<p><strong>Food today:</strong> ${todayFoods.length} entries recorded.</p>`);if(sessions.length)activity.push(`<p><strong>Training this week:</strong> ${sessions.map(x=>esc(x.workout_name)).join(", ")}.</p>`);if(metrics.length)activity.push(`<p><strong>Last weigh-in:</strong> ${metrics[0].measurement_date}.</p>`);$("dashActivity").innerHTML=activity.length?activity.join(""):"No recent activity yet. Add a meal, workout or measurement and it’ll appear here.";
 }
