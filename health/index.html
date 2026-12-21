@@ -71,6 +71,12 @@ button.secondary{background:transparent;color:var(--ink);border:1px solid var(--
 <form id="notesForm"><input type="hidden" id="noteId"><label>Date</label><input id="noteDate" type="date" required><label>Your notes</label><textarea id="noteText" required placeholder="Sleep, energy, mood, recovery…"></textarea><button type="submit">Save note</button><button type="button" class="secondary hidden" id="notesCancel">Cancel edit</button></form>
 <div id="notesStatus" class="status hidden"></div><h3 style="margin-top:20px">Recent notes</h3><div id="notesList" class="muted">Loading…</div>
 </section>
+<section class="panel" id="backupPanel">
+<h2>Data backup</h2>
+<p>Download a private copy of your food diary, workouts, exercises, body measurements and daily notes. Keep the JSON file somewhere safe.</p>
+<button id="healthBackup">Export all Health data (JSON)</button>
+<div id="backupStatus" class="status hidden" role="status"></div>
+</section>
 <p class="muted">Private account · Records are protected by your Supabase sign-in and database policies. Early build.</p>
 </section>
 </main>
@@ -105,6 +111,30 @@ $("signin").onclick=async()=>{const {data,error}=await db.auth.signInWithPasswor
 $("signout").onclick=async()=>{const {error}=await db.auth.signOut();if(error)alert(error.message);else setAuth(false)};
 db.auth.onAuthStateChange((_event,session)=>{if(session){setAuth(true,session.user);setDefaults();setTimeout(loadAll,0)}else setAuth(false)});
 (async()=>{setDefaults();const {data}=await db.auth.getSession();if(data.session){setAuth(true,data.session.user);loadAll()}else $("authMessage").textContent="Ready. Sign in or create your account."})();
+async function exportHealthBackup(){
+ const button=$("healthBackup"),out=$("backupStatus");
+ button.disabled=true;out.textContent="Preparing your private backup…";out.classList.remove("hidden");
+ try{
+  const tables=["food_entries","workout_sessions","workout_exercises","body_metrics","daily_notes"];
+  const backup={app:"Macrae Health",formatVersion:1,exportedAt:new Date().toISOString(),account:(await db.auth.getUser()).data.user?.email||null,data:{}};
+  for(const table of tables){
+   let rows=[],from=0,batch;
+   do{
+    const result=await db.from(table).select("*").range(from,from+999);
+    if(result.error)throw result.error;
+    batch=result.data||[];rows=rows.concat(batch);from+=1000;
+   }while(batch.length===1000);
+   backup.data[table]=rows;
+  }
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="macrae-health-backup-"+today()+".json";
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  out.textContent="Backup downloaded. Keep this file somewhere safe; it contains your private health records.";
+ }catch(e){out.textContent="Backup could not be created: "+errorText(e);}
+ finally{button.disabled=false;}
+}
+$("healthBackup").addEventListener("click",exportHealthBackup);
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tabpanel").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))}));
 $("foodForm").addEventListener("submit",e=>saveForm(e,"food_entries","foodId",{entry_date:val("foodDate"),meal_type:val("mealType"),food_name:val("foodName"),quantity:val("quantity")||null,calories:num("calories"),protein_g:num("protein"),carbs_g:num("carbs"),fat_g:num("fat"),notes:val("foodNotes")||null},loadFood,"foodStatus",resetFood));
 $("foodCancel").onclick=resetFood;
