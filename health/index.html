@@ -303,6 +303,17 @@ main{max-width:960px!important;padding-top:20px!important}
 .welcome-emblem.hero-art{display:none!important}
 @media(max-width:520px){.dashboard-welcome{min-height:235px!important;background-position:center,right 34%;background-size:cover,auto 125%,cover!important}.dashboard-welcome .welcome-copy{max-width:75%!important}.welcome-copy h2{max-width:270px;text-shadow:0 3px 15px rgba(0,0,0,.55)!important}}
 </style>
+<style>
+/* V14 — brighter portrait with a dedicated image area */
+.dashboard-welcome{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:linear-gradient(110deg,#102a1b 0%,#183923 54%,#24442d 100%)!important}
+.dashboard-welcome:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(7,23,14,.98) 0%,rgba(7,23,14,.9) 36%,rgba(7,23,14,.45) 57%,rgba(7,23,14,.03) 100%),linear-gradient(0deg,rgba(4,14,8,.3),transparent 48%)!important;pointer-events:none}
+.dashboard-welcome:after{z-index:3!important}
+.dashboard-welcome .welcome-copy{position:relative!important;z-index:4!important;width:66%!important;max-width:66%!important}
+.dashboard-welcome .welcome-emblem.hero-art{display:block!important;position:absolute!important;z-index:2!important;right:0!important;top:0!important;bottom:0!important;width:58%!important;height:100%!important;max-width:none!important;transform:none!important;margin:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.dashboard-welcome .welcome-emblem.hero-art img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 19%!important;filter:brightness(1.23) contrast(1.06) saturate(1.04)!important;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 16%,#000 42%)!important}
+.welcome-copy .eyebrow{max-width:250px!important}
+@media(max-width:520px){.dashboard-welcome{min-height:250px!important}.dashboard-welcome .welcome-copy{width:72%!important;max-width:72%!important}.dashboard-welcome .welcome-emblem.hero-art{width:63%!important;right:-2%!important}.dashboard-welcome .welcome-emblem.hero-art img{object-position:54% 17%!important;filter:brightness(1.28) contrast(1.06)!important}.dashboard-welcome:before{background:linear-gradient(90deg,rgba(7,23,14,.99) 0%,rgba(7,23,14,.91) 35%,rgba(7,23,14,.42) 64%,rgba(7,23,14,.02) 100%)!important}.welcome-copy h2{font-size:1.48rem!important;line-height:1.08!important}}
+</style>
 </head>
 <body>
 <header><h1>Macrae Health</h1><p>Your food, training and progress — together in one place.</p></header>
