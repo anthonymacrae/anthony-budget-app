@@ -216,6 +216,17 @@ h3{color:#ecd69e!important}
 .brand-line{height:1px;flex:1;background:linear-gradient(90deg,rgba(232,211,158,.45),transparent)}
 @media(max-width:370px){.focus-cards{gap:6px}.focus-card{padding:8px 4px}.focus-card small{font-size:.59rem}.protein-ring{width:94px;height:94px}.protein-ring:before{width:78px;height:78px}}
 </style>
+<style>
+/* Body progress visual identity */
+.body-hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;position:relative;overflow:hidden;margin:17px 0;padding:18px 15px;border-radius:21px;border:1px solid rgba(205,232,210,.2);background:radial-gradient(ellipse at 95% 10%,rgba(221,194,130,.16),transparent 38%),linear-gradient(145deg,#254532,#142b1e 72%,#102319);box-shadow:0 2px 0 rgba(255,255,255,.1) inset,0 12px 28px rgba(0,0,0,.2),0 24px 40px rgba(0,0,0,.12)}
+.body-hero-copy{min-width:0}.body-hero-copy h3{font-size:1.04rem!important;line-height:1.25;letter-spacing:-.02em!important;text-transform:none!important;margin:5px 0 7px!important;color:#f0dfb4!important}.body-hero-copy>p{font-size:.76rem;line-height:1.5;margin:0 0 13px;color:#c4d2c8!important}
+.body-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.body-stat{padding:9px 8px;border-radius:12px;background:rgba(8,22,14,.28);border:1px solid rgba(212,231,210,.13);box-shadow:inset 0 1px rgba(255,255,255,.06)}.body-stat small{display:block;font-size:.62rem;color:#c4d2c8}.body-stat strong{display:block;font-size:1rem;color:#f0d99f;margin:3px 0}.body-stat span{display:block;font-size:.58rem;line-height:1.35;color:#b5c8b9}
+.body-silhouette{height:190px;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,rgba(174,217,174,.12),transparent 68%)}.body-silhouette svg{height:185px;width:135px;filter:drop-shadow(0 7px 12px rgba(0,0,0,.25))}
+.silhouette-label{position:absolute;font-size:.58rem;color:#ead39a;letter-spacing:.04em;text-shadow:0 1px 4px #102016}.label-chest{right:1px;top:69px}.label-waist{right:0;top:101px}
+.measure-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 20px}.measure-chart-card{min-width:0;padding:13px 11px;border-radius:16px;background:linear-gradient(145deg,#203b2b,#14291d);border:1px solid rgba(205,232,210,.18);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 8px 17px rgba(0,0,0,.16)}
+.measure-chart-title{display:flex;flex-direction:column;gap:5px}.measure-chart-title span{font-size:.62rem;letter-spacing:.12em;font-weight:800;color:#c5d6c9}.measure-chart-title strong{font-size:1.03rem;color:#efd9a2}.measure-chart{min-height:90px;margin-top:8px}.chart-dates{display:flex;justify-content:space-between;gap:4px;color:#b9cbbd;font-size:.56rem}.chart-single{display:flex;flex-direction:column;gap:4px;padding:12px 0}.chart-single strong{font-size:1.15rem;color:#efd9a2}.chart-single span{font-size:.65rem;line-height:1.4;color:#bdc9c0}
+@media(max-width:390px){.body-hero{grid-template-columns:minmax(0,1fr) 112px;padding:14px 11px}.body-silhouette{height:168px}.body-silhouette svg{height:165px;width:112px}.silhouette-label{font-size:.52rem}.body-stat-row{gap:5px}.body-stat{padding:8px 6px}.body-stat strong{font-size:.9rem}.measure-chart-grid{gap:7px}.measure-chart-card{padding:11px 8px}}
+</style>
 </head>
 <body>
 <header><h1>Macrae Health</h1><p>Your food, training and progress — together in one place.</p></header>
@@ -277,7 +288,27 @@ h3{color:#ecd69e!important}
 <h3 style="margin-top:20px">Workout history</h3><div id="workoutList" class="muted">Loading…</div>
 </section>
 <section id="metrics" class="panel tabpanel hidden">
-<h2>Body progress</h2><p>Track weight and measurements over time.</p>
+<h2>Body progress</h2><p>Track your measurements and watch the longer-term changes.</p>
+<div class="body-hero">
+ <div class="body-hero-copy"><span class="eyebrow">YOUR BODY JOURNEY</span><h3>Small changes. Real progress.</h3><p>Use consistent measurements to see changes that the scales alone might miss.</p>
+  <div class="body-stat-row"><div class="body-stat"><small>Latest weight</small><strong id="bodyLatestWeight">—</strong><span id="bodyWeightChange">Add a weigh-in</span></div><div class="body-stat"><small>Latest waist</small><strong id="bodyLatestWaist">—</strong><span id="bodyWaistChange">Add a measurement</span></div></div>
+ </div>
+ <div class="body-silhouette" aria-label="Illustration showing body measurement points">
+  <svg viewBox="0 0 160 220" role="img" aria-label="Abstract body measurement illustration">
+   <defs><linearGradient id="bodyGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c18a"/><stop offset="1" stop-color="#9bd6ae"/></linearGradient></defs>
+   <circle cx="80" cy="25" r="17" fill="none" stroke="url(#bodyGlow)" stroke-width="2.5"/>
+   <path d="M67 47 Q50 51 43 64 L29 100 Q26 109 35 112 Q42 114 46 105 L59 78 L56 119 Q53 133 57 146 L48 202 Q47 211 56 212 Q64 213 66 204 L80 151 L94 204 Q96 213 105 212 Q113 211 112 202 L103 146 Q107 133 104 119 L101 78 L114 105 Q118 114 125 112 Q134 109 131 100 L117 64 Q110 51 93 47 Q80 54 67 47Z" fill="rgba(155,214,174,.12)" stroke="url(#bodyGlow)" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M47 88 Q80 98 113 88 M57 121 Q80 128 103 121" stroke="#efd9a2" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+   <path d="M44 88H116 M54 121H106" stroke="#efd9a2" stroke-width="1" opacity=".45"/>
+   <circle cx="80" cy="91" r="3" fill="#efd9a2"/><circle cx="80" cy="122" r="3" fill="#a9e4bd"/>
+  </svg>
+  <span class="silhouette-label label-chest">Chest</span><span class="silhouette-label label-waist">Waist</span>
+ </div>
+</div>
+<div class="measure-chart-grid">
+ <div class="measure-chart-card"><div class="measure-chart-title"><span>WEIGHT TREND</span><strong id="metricWeightDelta">—</strong></div><div id="metricWeightChart" class="measure-chart"><p class="muted">Add weigh-ins to see your trend.</p></div></div>
+ <div class="measure-chart-card"><div class="measure-chart-title"><span>WAIST TREND</span><strong id="metricWaistDelta">—</strong></div><div id="metricWaistChart" class="measure-chart"><p class="muted">Add waist measurements to see your trend.</p></div></div>
+</div>
 <form id="metricsForm"><input type="hidden" id="metricsId"><label>Measurement date</label><input id="measurementDate" type="date" required><div class="fields"><div><label>Weight (kg)</label><input id="weight" type="number" min="0" step=".1"></div><div><label>Waist (cm)</label><input id="waist" type="number" min="0" step=".1"></div><div><label>Chest (cm)</label><input id="chest" type="number" min="0" step=".1"></div><div><label>Arm (cm)</label><input id="arm" type="number" min="0" step=".1"></div><div><label>Thigh (cm)</label><input id="thigh" type="number" min="0" step=".1"></div></div><label>Notes</label><textarea id="metricNotes"></textarea><button type="submit">Save measurements</button><button type="button" class="secondary hidden" id="metricsCancel">Cancel edit</button></form>
 <div id="metricsStatus" class="status hidden"></div><h3 style="margin-top:20px">Measurement history</h3><div id="metricsList" class="muted">Loading…</div>
 </section>
@@ -352,7 +383,27 @@ async function loadDashboard(){
 }
 async function loadFood(){const {data,error}=await db.from("food_entries").select("*").order("entry_date",{ascending:false}).order("created_at",{ascending:false}).limit(50);if(error){$("foodList").textContent=error.message;return} $("foodList").innerHTML=data.length?data.map(x=>`<div class="entry"><strong>${esc(x.food_name)}</strong> · ${esc(x.meal_type||"") }<p>${esc(x.entry_date)} · ${esc(x.quantity||"")}</p><p>${x.calories??"—"} kcal · Protein ${x.protein_g??"—"}g · Carbs ${x.carbs_g??"—"}g · Fat ${x.fat_g??"—"}g</p>${x.notes?`<p>${esc(x.notes)}</p>`:""}<div class="actions"><button class="secondary" data-edit-food="${x.id}">Edit</button><button class="danger" data-delete-food="${x.id}">Delete</button></div></div>`).join(""):"No food entries yet."}
 async function loadWorkouts(){const {data,error}=await db.from("workout_sessions").select("*").order("workout_date",{ascending:false}).order("created_at",{ascending:false}).limit(40);if(error){$("workoutList").textContent=error.message;return}if(!data.length){$("workoutList").textContent="No workouts yet.";return}const ids=data.map(x=>x.id);const ex=await db.from("workout_exercises").select("*").in("session_id",ids).order("created_at");if(ex.error){$("workoutList").textContent=ex.error.message;return}const groups={};(ex.data||[]).forEach(e=>(groups[e.session_id]??=[]).push(e));$("workoutList").innerHTML=data.map(s=>`<div class="entry"><strong>${esc(s.workout_name)}</strong><p>${esc(s.workout_date)} · ${s.duration_minutes??"—"} min</p>${s.notes?`<p>${esc(s.notes)}</p>`:""}${(groups[s.id]||[]).map(e=>`<div style="margin:8px 0 8px 12px;padding-left:10px;border-left:2px solid var(--line)"><strong>${esc(e.exercise_name)}</strong><p>${e.sets??"—"} sets × ${e.reps??"—"} reps · ${e.weight_kg??"—"} kg ${esc(e.weight_notes||"")}</p>${e.notes?`<p>${esc(e.notes)}</p>`:""}<div class="actions"><button class="secondary" data-edit-exercise="${e.id}">Edit exercise</button><button class="danger" data-delete-exercise="${e.id}">Delete exercise</button></div></div>`).join("")}<div class="actions"><button data-add-exercise="${s.id}">+ Add exercise</button><button class="secondary" data-edit-session="${s.id}">Edit workout</button><button class="danger" data-delete-session="${s.id}">Delete workout</button></div></div>`).join("")}
-async function loadMetrics(){const {data,error}=await db.from("body_metrics").select("*").order("measurement_date",{ascending:false}).limit(50);if(error){$("metricsList").textContent=error.message;return}$("metricsList").innerHTML=data.length?data.map(x=>`<div class="entry"><strong>${esc(x.measurement_date)}</strong><p>Weight ${x.weight_kg??"—"} kg · Waist ${x.waist_cm??"—"} cm · Chest ${x.chest_cm??"—"} cm · Arm ${x.arm_cm??"—"} cm · Thigh ${x.thigh_cm??"—"} cm</p>${x.notes?`<p>${esc(x.notes)}</p>`:""}<div class="actions"><button class="secondary" data-edit-metric="${x.id}">Edit</button><button class="danger" data-delete-metric="${x.id}">Delete</button></div></div>`).join(""):"No measurements yet."}
+function renderMetricChart(rows,key,unit,target,deltaTarget){
+ const points=rows.filter(x=>x[key]!==null&&x[key]!==undefined&&Number.isFinite(Number(x[key]))).slice(0,12).reverse();
+ if(!points.length){$(target).innerHTML="<p class='muted'>Add measurements to see your trend.</p>";$(deltaTarget).textContent="—";return}
+ const vals=points.map(x=>Number(x[key])),first=vals[0],last=vals[vals.length-1],change=last-first;
+ $(deltaTarget).textContent=(change>0?"+":"")+change.toFixed(1)+" "+unit;
+ if(points.length<2){$(target).innerHTML="<div class='chart-single'><strong>"+last.toFixed(1)+" "+unit+"</strong><span>One reading recorded · add another to see your trend</span></div>";return}
+ const lo=Math.min(...vals),hi=Math.max(...vals),range=Math.max(hi-lo,unit==="kg"?.5:1),w=300,h=104,p=12;
+ const coords=vals.map((v,i)=>({x:p+i*(w-2*p)/(vals.length-1),y:h-p-(v-lo)/range*(h-2*p),v,date:points[i].measurement_date}));
+ const poly=coords.map(x=>x.x+","+x.y).join(" ");
+ $(target).innerHTML="<svg viewBox='0 0 "+w+" "+h+"' role='img' aria-label='"+key+" trend chart' style='width:100%;height:auto;overflow:visible'><defs><linearGradient id='"+target+"Grad' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a9e4bd' stop-opacity='.28'/><stop offset='1' stop-color='#a9e4bd' stop-opacity='0'/></linearGradient></defs><polygon points='"+p+","+(h-p)+" "+poly+" "+(w-p)+","+(h-p)+"' fill='url(#"+target+"Grad)'/><polyline points='"+poly+"' fill='none' stroke='#a9e4bd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>"+coords.map(c=>"<circle cx='"+c.x+"' cy='"+c.y+"' r='3.5' fill='#efd9a2'><title>"+c.date+": "+c.v.toFixed(1)+" "+unit+"</title></circle>").join("")+"</svg><div class='chart-dates'><span>"+esc(points[0].measurement_date)+"</span><span>"+esc(points[points.length-1].measurement_date)+"</span></div>";
+}
+async function loadMetrics(){const {data,error}=await db.from("body_metrics").select("*").order("measurement_date",{ascending:false}).limit(50);if(error){$("metricsList").textContent=error.message;return}
+ const rows=data||[],latest=rows[0],previous=rows.slice(1).find(x=>x.weight_kg!==null||x.waist_cm!==null);
+ $("bodyLatestWeight").textContent=latest?.weight_kg!=null?Number(latest.weight_kg).toFixed(1)+" kg":"—";
+ $("bodyLatestWaist").textContent=latest?.waist_cm!=null?Number(latest.waist_cm).toFixed(1)+" cm":"—";
+ $("bodyWeightChange").textContent=latest?.weight_kg!=null?"Latest entry · "+latest.measurement_date:"No weight recorded yet";
+ $("bodyWaistChange").textContent=latest?.waist_cm!=null?"Latest entry · "+latest.measurement_date:"No waist recorded yet";
+ renderMetricChart(rows,"weight_kg","kg","metricWeightChart","metricWeightDelta");
+ renderMetricChart(rows,"waist_cm","cm","metricWaistChart","metricWaistDelta");
+ $("metricsList").innerHTML=rows.length?rows.map(x=>`<div class="entry"><strong>${esc(x.measurement_date)}</strong><p>Weight ${x.weight_kg??"—"} kg · Waist ${x.waist_cm??"—"} cm · Chest ${x.chest_cm??"—"} cm · Arm ${x.arm_cm??"—"} cm · Thigh ${x.thigh_cm??"—"} cm</p>${x.notes?`<p>${esc(x.notes)}</p>`:""}<div class="actions"><button class="secondary" data-edit-metric="${x.id}">Edit</button><button class="danger" data-delete-metric="${x.id}">Delete</button></div></div>`).join(""):"No measurements yet."
+}
 async function loadNotes(){const {data,error}=await db.from("daily_notes").select("*").order("note_date",{ascending:false}).limit(50);if(error){$("notesList").textContent=error.message;return}$("notesList").innerHTML=data.length?data.map(x=>`<div class="entry"><strong>${esc(x.note_date)}</strong><p>${esc(x.notes)}</p><div class="actions"><button class="secondary" data-edit-note="${x.id}">Edit</button><button class="danger" data-delete-note="${x.id}">Delete</button></div></div>`).join(""):"No notes yet."}
 async function saveForm(event,table,idField,payload,load,statusId,reset){event.preventDefault();try{const id=$(idField).value;const q=id?db.from(table).update(payload).eq("id",id):db.from(table).insert(payload);await requireOk(await q);reset();status(statusId,id?"Changes saved.":"Entry saved.");await load()}catch(e){status(statusId,"Could not save: "+errorText(e))}}
 function resetFood(){$("foodForm").reset();$("foodId").value="";$("foodDate").value=today();$("foodSave").textContent="Save food entry";$("foodCancel").classList.add("hidden")}
