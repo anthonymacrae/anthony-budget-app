@@ -10,7 +10,8 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <link rel="manifest" href="./manifest.json">
 <title>Macrae Health</title>
-<style>\n:root{color-scheme:dark;--bg:#0b1511;--panel:#14231b;--ink:#f4f6ef;--muted:#a9b8ad;--line:rgba(190,218,195,.14);--accent:#a8dfb9;--gold:#e0c98e;--danger:#e99b91;--shadow:0 12px 32px rgba(0,0,0,.18)}
+<style>
+:root{color-scheme:dark;--bg:#0b1511;--panel:#14231b;--ink:#f4f6ef;--muted:#a9b8ad;--line:rgba(190,218,195,.14);--accent:#a8dfb9;--gold:#e0c98e;--danger:#e99b91;--shadow:0 12px 32px rgba(0,0,0,.18)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 90% 0%,rgba(105,157,119,.13),transparent 34%),linear-gradient(180deg,#0d1b14 0,#0a120e 55%,#0b1511 100%);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:0}
 header{position:relative;overflow:hidden;padding:23px 20px 22px;background:linear-gradient(115deg,#1d3b2b 0%,#142c20 56%,#102219 100%);border-bottom:1px solid rgba(191,220,192,.18)}
@@ -40,7 +41,8 @@ button:active{transform:scale(.98)}button.secondary{background:#1b3023;color:#e7
 #foodList,#workoutList,#metricsList,#notesList{margin-top:8px}
 @media(min-width:700px){main{padding-top:24px}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:22px}#dashboard{padding:23px}}
 @media(max-width:520px){header{padding:21px 17px 19px}header p{max-width:330px;font-size:.84rem}.fields{grid-template-columns:1fr}.tilegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}main{padding:13px 11px 85px}.panel{padding:15px;border-radius:17px}.tabs{margin-left:0;margin-right:0;padding-top:8px}.tabs button{padding:9px 13px}#dashboard{padding:16px}#dashboardTiles .tile{padding:12px;min-height:108px}#dashboardTiles .tile strong{font-size:1.28rem}#app>.panel:first-child{padding:15px}#app>.panel:first-child h2{font-size:1.02rem}}
-@media(max-width:360px){.tilegrid{grid-template-columns:1fr}#signout{padding:9px 10px}}\n</style>
+@media(max-width:360px){.tilegrid{grid-template-columns:1fr}#signout{padding:9px 10px}}
+</style>
 
 <style>
 /* Accessibility and visual hierarchy refinement */
@@ -381,7 +383,28 @@ main{max-width:960px!important;padding-top:20px!important}
 .food-entry .meal-icon{box-shadow:inset 0 1px rgba(255,255,255,.15),0 5px 12px rgba(0,0,0,.2)}
 @media(max-width:520px){.food-photo{height:162px!important}.food-entry-content{padding:12px}}
 </style>
-\n<style>\n/* V22 — premium gym exercise presentation */\n#workouts .entry{padding:17px!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(39,70,49,.97),rgba(10,27,17,.99))!important;border:1px solid rgba(225,210,169,.22)!important;box-shadow:inset 0 1px rgba(255,255,255,.1),0 15px 30px rgba(0,0,0,.24)!important;margin-bottom:18px!important}\n#workoutList>.entry>strong{display:block;font:700 1.25rem Georgia,serif!important;color:#f2dfb2!important;letter-spacing:.01em;margin-bottom:5px}\n.exercise-record{margin:15px 0!important;padding:14px!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(8,22,14,.72),rgba(24,47,31,.88))!important;border:1px solid rgba(210,232,208,.16)!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 18px rgba(0,0,0,.16)!important}\n.exercise-record>strong{font:700 1.04rem Georgia,serif!important;color:#f3e2b9!important}\n.exercise-visual{position:relative;margin:12px 0 14px!important;height:190px;border-radius:15px;overflow:hidden;border:1px solid rgba(231,215,173,.24);background:#102319;box-shadow:0 10px 22px rgba(0,0,0,.28)}\n.exercise-photo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 38%!important;display:block;margin:0!important;border:0!important;border-radius:0!important;filter:saturate(.94) contrast(1.04)}\n.exercise-visual:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(4,14,8,.88),transparent);pointer-events:none}\n.exercise-visual figcaption{position:absolute;z-index:1;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:3px}\n.exercise-visual figcaption span,.exercise-cue strong{font-size:.59rem;letter-spacing:.16em;color:#d7dcae;font-weight:800}\n.exercise-visual figcaption b{font:700 1.1rem Georgia,serif;color:#fff0c8;text-shadow:0 2px 8px #000}\n.exercise-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}\n.exercise-stats span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;background:rgba(4,17,10,.55);border:1px solid rgba(221,208,167,.12)}\n.exercise-stats b{font-size:1rem;color:#f4dfac;font-variant-numeric:tabular-nums}\n.exercise-stats small{font-size:.56rem;letter-spacing:.13em;color:#c4d5c7;font-weight:800}\n.exercise-cue{padding:11px 12px!important;border-left:2px solid #d9c38d;background:rgba(208,191,139,.08);border-radius:0 11px 11px 0;font-size:.82rem;line-height:1.5;color:#d7e2d7!important;margin:10px 0 12px!important}\n.exercise-cue strong{display:block;margin-bottom:4px;color:#ecd9a5}\n@media(max-width:520px){.exercise-visual{height:178px}.exercise-record{padding:11px!important}}\n</style>\n
+
+<style>
+/* V22 — premium gym exercise presentation */
+#workouts .entry{padding:17px!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(39,70,49,.97),rgba(10,27,17,.99))!important;border:1px solid rgba(225,210,169,.22)!important;box-shadow:inset 0 1px rgba(255,255,255,.1),0 15px 30px rgba(0,0,0,.24)!important;margin-bottom:18px!important}
+#workoutList>.entry>strong{display:block;font:700 1.25rem Georgia,serif!important;color:#f2dfb2!important;letter-spacing:.01em;margin-bottom:5px}
+.exercise-record{margin:15px 0!important;padding:14px!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(8,22,14,.72),rgba(24,47,31,.88))!important;border:1px solid rgba(210,232,208,.16)!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 18px rgba(0,0,0,.16)!important}
+.exercise-record>strong{font:700 1.04rem Georgia,serif!important;color:#f3e2b9!important}
+.exercise-visual{position:relative;margin:12px 0 14px!important;height:190px;border-radius:15px;overflow:hidden;border:1px solid rgba(231,215,173,.24);background:#102319;box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.exercise-photo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 38%!important;display:block;margin:0!important;border:0!important;border-radius:0!important;filter:saturate(.94) contrast(1.04)}
+.exercise-visual:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(4,14,8,.88),transparent);pointer-events:none}
+.exercise-visual figcaption{position:absolute;z-index:1;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:3px}
+.exercise-visual figcaption span,.exercise-cue strong{font-size:.59rem;letter-spacing:.16em;color:#d7dcae;font-weight:800}
+.exercise-visual figcaption b{font:700 1.1rem Georgia,serif;color:#fff0c8;text-shadow:0 2px 8px #000}
+.exercise-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.exercise-stats span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;background:rgba(4,17,10,.55);border:1px solid rgba(221,208,167,.12)}
+.exercise-stats b{font-size:1rem;color:#f4dfac;font-variant-numeric:tabular-nums}
+.exercise-stats small{font-size:.56rem;letter-spacing:.13em;color:#c4d5c7;font-weight:800}
+.exercise-cue{padding:11px 12px!important;border-left:2px solid #d9c38d;background:rgba(208,191,139,.08);border-radius:0 11px 11px 0;font-size:.82rem;line-height:1.5;color:#d7e2d7!important;margin:10px 0 12px!important}
+.exercise-cue strong{display:block;margin-bottom:4px;color:#ecd9a5}
+@media(max-width:520px){.exercise-visual{height:178px}.exercise-record{padding:11px!important}}
+</style>
+
 <style>
 /* V23 — cinematic dashboard and premium progress surfaces */
 #dashboard{position:relative}
