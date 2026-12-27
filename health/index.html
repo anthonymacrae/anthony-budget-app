@@ -432,6 +432,17 @@ main{max-width:960px!important;padding-top:20px!important}
 @media(max-width:520px){#dashboard .dashboard-welcome{min-height:295px!important;padding:22px 14px!important}#dashboard .welcome-copy{width:65%!important;max-width:65%!important}#dashboard .welcome-copy h2{font-size:1.52rem!important;max-width:220px!important}#dashboard .welcome-emblem.hero-art{width:68%!important;right:-6%!important;max-height:310px!important}#dashboard .hero-art img{object-position:57% 13%!important}#dashboardTiles .tile{min-height:150px!important;padding:14px!important}}
 @media(max-width:390px){#dashboard .dashboard-welcome{min-height:280px!important}#dashboard .welcome-copy{width:68%!important;max-width:68%!important}#dashboard .welcome-copy h2{font-size:1.37rem!important}#dashboard .welcome-emblem.hero-art{width:65%!important;right:-8%!important}}
 </style>
+<style>
+#programmes .program-card{padding:14px;margin:10px 0;border:1px solid rgba(205,232,210,.17);border-radius:15px;background:linear-gradient(145deg,rgba(39,66,47,.72),rgba(19,39,27,.94))}
+#programmes .program-card h3{margin-bottom:5px}
+#programmes .program-day{padding:11px 0;border-top:1px solid var(--line)}
+#programmes .program-exercise{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:#e6eee7;font-size:.85rem}
+#programmes .set-row{display:grid;grid-template-columns:44px 1fr 1fr auto;gap:7px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}
+#programmes .set-row label{margin:0;font-size:.68rem}
+#programmes .set-row input{padding:9px 8px}
+#programmes .set-done{color:var(--accent);font-size:.72rem;font-weight:700}
+@media(max-width:420px){#programmes .set-row{grid-template-columns:34px 1fr 1fr auto;gap:5px}#programmes .set-row input{font-size:.82rem}}
+</style>
 </head>
 <body>
 <header><h1>Macrae Health</h1><p>Your food, training and progress — together in one place.</p></header>
@@ -446,7 +457,7 @@ main{max-width:960px!important;padding-top:20px!important}
 <section id="app" class="hidden">
 <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2>Welcome to Macrae Health</h2><div id="userEmail" class="muted"></div></div><button id="signout" class="secondary">Sign out</button></div></div>
 <div class="tabs" role="tablist">
-<button data-tab="dashboard" class="active"><span class="nav-icon" aria-hidden="true">◈</span><span>Dashboard</span></button><button data-tab="food"><span class="nav-icon" aria-hidden="true">◉</span><span>Food diary</span></button><button data-tab="workouts"><span class="nav-icon" aria-hidden="true">✦</span><span>Gym tracker</span></button><button data-tab="metrics"><span class="nav-icon" aria-hidden="true">◎</span><span>Body progress</span></button><button data-tab="notes"><span class="nav-icon" aria-hidden="true">▤</span><span>Daily notes</span></button>
+<button data-tab="dashboard" class="active"><span class="nav-icon" aria-hidden="true">◈</span><span>Dashboard</span></button><button data-tab="food"><span class="nav-icon" aria-hidden="true">◉</span><span>Food diary</span></button><button data-tab="workouts"><span class="nav-icon" aria-hidden="true">✦</span><span>Gym tracker</span></button><button data-tab="programmes"><span class="nav-icon" aria-hidden="true">▦</span><span>Programmes</span></button><button data-tab="metrics"><span class="nav-icon" aria-hidden="true">◎</span><span>Body progress</span></button><button data-tab="notes"><span class="nav-icon" aria-hidden="true">▤</span><span>Daily notes</span></button>
 </div>
 <section id="dashboard" class="panel tabpanel">
 <div class="dashboard-welcome"><div class="welcome-copy"><span class="eyebrow">MACRAE HEALTH · YOUR PERSONAL SPACE</span><h2 id="welcomeHeading">Your progress, in focus.</h2><p id="dashboardDate">Today</p><div class="welcome-pills"><span>✦ Your journey</span><span>Consistency over perfection</span></div></div><div class="welcome-emblem hero-art"><img src="./assets/file_00000000f32c81f4910714ef9410bf47.png" alt="Motivational fitness portrait"></div></div>
@@ -492,6 +503,31 @@ main{max-width:960px!important;padding-top:20px!important}
 <div id="exercisePanel" class="hidden" style="margin-top:20px;padding-top:15px;border-top:1px solid var(--line)"><h3 id="exerciseHeading">Add exercise</h3><form id="exerciseForm"><input type="hidden" id="exerciseId"><input type="hidden" id="exerciseSessionId"><label>Exercise</label><input id="exerciseName" required placeholder="e.g. Leg press"><div class="fields"><div><label>Sets</label><input id="sets" type="number" min="1"></div><div><label>Reps</label><input id="reps" type="number" min="1"></div><div><label>Weight (kg)</label><input id="exerciseWeight" type="number" min="0" step=".1"></div></div><label>Weight notes</label><input id="weightNotes" placeholder="e.g. each dumbbell / plates excluding bar"><label>Exercise notes</label><textarea id="exerciseNotes"></textarea><button type="submit">Save exercise</button><button type="button" id="exerciseCancel" class="secondary">Cancel</button></form></div>
 <h3 style="margin-top:20px">Workout history</h3><div id="workoutList" class="muted">Loading…</div>
 </section>
+<section id="programmes" class="panel tabpanel hidden">
+<h2>My training programmes</h2>
+<p>Save several routines, keep one active, and load any training day straight into your gym tracker.</p>
+<div class="tilegrid" id="programmeSummary"></div>
+<div id="programmeStatus" class="status hidden" role="status"></div>
+<div id="programmeList" class="entry muted">Loading your programmes…</div>
+<div class="panel" style="margin-top:18px;padding:15px;background:rgba(8,22,14,.24)">
+<h3>Create or import a routine</h3>
+<p class="muted">Paste a routine as structured JSON. You can also ask Mac to turn a photo, PDF or online routine into this format, then paste it here. Nothing is saved until you press Save programme.</p>
+<label for="newProgrammeName">Programme name</label><input id="newProgrammeName" placeholder="e.g. Four-day muscle growth">
+<label for="newProgrammeDescription">Description</label><input id="newProgrammeDescription" placeholder="Optional notes about the routine">
+<label for="programmeJson">Training days and exercises (JSON)</label>
+<textarea id="programmeJson" style="min-height:190px;font-family:ui-monospace,monospace;font-size:.78rem" placeholder='{"days":[{"title":"Day 1 – Upper body strength","emphasis":"strength","focus":"Push emphasis","exercises":[{"name":"Bench press","sets":5,"reps":"5"}]}]}'></textarea>
+<button id="programmeTemplate" type="button" class="secondary">Load my four-day routine</button>
+<button id="programmeSave" type="button">Save programme</button>
+</div>
+<div id="programmeDayPanel" class="panel hidden" style="margin-top:18px;padding:15px;background:rgba(8,22,14,.24)">
+<h3 id="programmeDayHeading">Training day</h3><div id="programmeDayExercises"></div>
+</div>
+<div id="activeWorkoutPanel" class="panel hidden" style="margin-top:18px;padding:15px;background:rgba(8,22,14,.24)">
+<h3 id="activeWorkoutHeading">Workout in progress</h3><p class="muted">Record each set as you complete it. Your entries are saved individually.</p>
+<div id="activeWorkoutExercises"></div>
+<button id="finishProgramWorkout" type="button">Finish workout</button>
+</div>
+</section>
 <section id="metrics" class="panel tabpanel hidden">
 <h2>Body progress</h2><p>Track your measurements and watch the longer-term changes.</p>
 <div class="body-hero">
@@ -531,6 +567,7 @@ main{max-width:960px!important;padding-top:20px!important}
 <p class="muted">Private account · Records are protected by your Supabase sign-in and database policies. Early build.</p>
 </section>
 </main>
+<script src="./gym-programmes.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://brxzhounjfdzvnknjcrp.supabase.co";
