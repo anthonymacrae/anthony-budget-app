@@ -572,7 +572,8 @@ main{max-width:960px!important;padding-top:20px!important}
 <script>
 const SUPABASE_URL="https://brxzhounjfdzvnknjcrp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Q-LEihnWW7iDKmU0xROiNg_GdyxyubF";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);\nwindow.macraeDb=db;
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+window.macraeDb=db;
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const val=id=>$(id).value.trim();
