@@ -432,6 +432,17 @@ main{max-width:960px!important;padding-top:20px!important}
 @media(max-width:520px){#dashboard .dashboard-welcome{min-height:295px!important;padding:22px 14px!important}#dashboard .welcome-copy{width:65%!important;max-width:65%!important}#dashboard .welcome-copy h2{font-size:1.52rem!important;max-width:220px!important}#dashboard .welcome-emblem.hero-art{width:68%!important;right:-6%!important;max-height:310px!important}#dashboard .hero-art img{object-position:57% 13%!important}#dashboardTiles .tile{min-height:150px!important;padding:14px!important}}
 @media(max-width:390px){#dashboard .dashboard-welcome{min-height:280px!important}#dashboard .welcome-copy{width:68%!important;max-width:68%!important}#dashboard .welcome-copy h2{font-size:1.37rem!important}#dashboard .welcome-emblem.hero-art{width:65%!important;right:-8%!important}}
 </style>
+<style>
+#programmes .program-card{padding:14px;margin:10px 0;border:1px solid rgba(205,232,210,.17);border-radius:15px;background:linear-gradient(145deg,rgba(39,66,47,.72),rgba(19,39,27,.94))}
+#programmes .program-card h3{margin-bottom:5px}
+#programmes .program-day{padding:11px 0;border-top:1px solid var(--line)}
+#programmes .program-exercise{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:#e6eee7;font-size:.85rem}
+#programmes .set-row{display:grid;grid-template-columns:44px 1fr 1fr auto;gap:7px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}
+#programmes .set-row label{margin:0;font-size:.68rem}
+#programmes .set-row input{padding:9px 8px}
+#programmes .set-done{color:var(--accent);font-size:.72rem;font-weight:700}
+@media(max-width:420px){#programmes .set-row{grid-template-columns:34px 1fr 1fr auto;gap:5px}#programmes .set-row input{font-size:.82rem}}
+</style>
 </head>
 <body>
 <header><h1>Macrae Health</h1><p>Your food, training and progress — together in one place.</p></header>
@@ -446,7 +457,7 @@ main{max-width:960px!important;padding-top:20px!important}
 <section id="app" class="hidden">
 <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2>Welcome to Macrae Health</h2><div id="userEmail" class="muted"></div></div><button id="signout" class="secondary">Sign out</button></div></div>
 <div class="tabs" role="tablist">
-<button data-tab="dashboard" class="active"><span class="nav-icon" aria-hidden="true">◈</span><span>Dashboard</span></button><button data-tab="food"><span class="nav-icon" aria-hidden="true">◉</span><span>Food diary</span></button><button data-tab="workouts"><span class="nav-icon" aria-hidden="true">✦</span><span>Gym tracker</span></button><button data-tab="metrics"><span class="nav-icon" aria-hidden="true">◎</span><span>Body progress</span></button><button data-tab="notes"><span class="nav-icon" aria-hidden="true">▤</span><span>Daily notes</span></button>
+<button data-tab="dashboard" class="active"><span class="nav-icon" aria-hidden="true">◈</span><span>Dashboard</span></button><button data-tab="food"><span class="nav-icon" aria-hidden="true">◉</span><span>Food diary</span></button><button data-tab="workouts"><span class="nav-icon" aria-hidden="true">✦</span><span>Gym tracker</span></button><button data-tab="programmes"><span class="nav-icon" aria-hidden="true">▦</span><span>Programmes</span></button><button data-tab="metrics"><span class="nav-icon" aria-hidden="true">◎</span><span>Body progress</span></button><button data-tab="notes"><span class="nav-icon" aria-hidden="true">▤</span><span>Daily notes</span></button>
 </div>
 <section id="dashboard" class="panel tabpanel">
 <div class="dashboard-welcome"><div class="welcome-copy"><span class="eyebrow">MACRAE HEALTH · YOUR PERSONAL SPACE</span><h2 id="welcomeHeading">Your progress, in focus.</h2><p id="dashboardDate">Today</p><div class="welcome-pills"><span>✦ Your journey</span><span>Consistency over perfection</span></div></div><div class="welcome-emblem hero-art"><img src="./assets/file_00000000f32c81f4910714ef9410bf47.png" alt="Motivational fitness portrait"></div></div>
@@ -492,6 +503,31 @@ main{max-width:960px!important;padding-top:20px!important}
 <div id="exercisePanel" class="hidden" style="margin-top:20px;padding-top:15px;border-top:1px solid var(--line)"><h3 id="exerciseHeading">Add exercise</h3><form id="exerciseForm"><input type="hidden" id="exerciseId"><input type="hidden" id="exerciseSessionId"><label>Exercise</label><input id="exerciseName" required placeholder="e.g. Leg press"><div class="fields"><div><label>Sets</label><input id="sets" type="number" min="1"></div><div><label>Reps</label><input id="reps" type="number" min="1"></div><div><label>Weight (kg)</label><input id="exerciseWeight" type="number" min="0" step=".1"></div></div><label>Weight notes</label><input id="weightNotes" placeholder="e.g. each dumbbell / plates excluding bar"><label>Exercise notes</label><textarea id="exerciseNotes"></textarea><button type="submit">Save exercise</button><button type="button" id="exerciseCancel" class="secondary">Cancel</button></form></div>
 <h3 style="margin-top:20px">Workout history</h3><div id="workoutList" class="muted">Loading…</div>
 </section>
+<section id="programmes" class="panel tabpanel hidden">
+<h2>My training programmes</h2>
+<p>Save several routines, keep one active, and load any training day straight into your gym tracker.</p>
+<div class="tilegrid" id="programmeSummary"></div>
+<div id="programmeStatus" class="status hidden" role="status"></div>
+<div id="programmeList" class="entry muted">Loading your programmes…</div>
+<div class="panel" style="margin-top:18px;padding:15px;background:rgba(8,22,14,.24)">
+<h3>Create or import a routine</h3>
+<p class="muted">Paste a routine as structured JSON. You can also ask Mac to turn a photo, PDF or online routine into this format, then paste it here. Nothing is saved until you press Save programme.</p>
+<label for="newProgrammeName">Programme name</label><input id="newProgrammeName" placeholder="e.g. Four-day muscle growth">
+<label for="newProgrammeDescription">Description</label><input id="newProgrammeDescription" placeholder="Optional notes about the routine">
+<label for="programmeJson">Training days and exercises (JSON)</label>
+<textarea id="programmeJson" style="min-height:190px;font-family:ui-monospace,monospace;font-size:.78rem" placeholder='{"days":[{"title":"Day 1 – Upper body strength","emphasis":"strength","focus":"Push emphasis","exercises":[{"name":"Bench press","sets":5,"reps":"5"}]}]}'></textarea>
+<button id="programmeTemplate" type="button" class="secondary">Load my four-day routine</button>
+<button id="programmeSave" type="button">Save programme</button>
+</div>
+<div id="programmeDayPanel" class="panel hidden" style="margin-top:18px;padding:15px;background:rgba(8,22,14,.24)">
+<h3 id="programmeDayHeading">Training day</h3><div id="programmeDayExercises"></div>
+</div>
+<div id="activeWorkoutPanel" class="panel hidden" style="margin-top:18px;padding:15px;background:rgba(8,22,14,.24)">
+<h3 id="activeWorkoutHeading">Workout in progress</h3><p class="muted">Record each set as you complete it. Your entries are saved individually.</p>
+<div id="activeWorkoutExercises"></div>
+<button id="finishProgramWorkout" type="button">Finish workout</button>
+</div>
+</section>
 <section id="metrics" class="panel tabpanel hidden">
 <h2>Body progress</h2><p>Track your measurements and watch the longer-term changes.</p>
 <div class="body-hero">
@@ -531,11 +567,13 @@ main{max-width:960px!important;padding-top:20px!important}
 <p class="muted">Private account · Records are protected by your Supabase sign-in and database policies. Early build.</p>
 </section>
 </main>
+<script src="./gym-programmes.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://brxzhounjfdzvnknjcrp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Q-LEihnWW7iDKmU0xROiNg_GdyxyubF";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+window.macraeDb=db;
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const val=id=>$(id).value.trim();
@@ -547,7 +585,7 @@ function setAuth(on,user){$("auth").classList.toggle("hidden",on);$("app").class
 function setDefaults(){["foodDate","workoutDate","measurementDate","noteDate"].forEach(id=>$(id).value=today())}
 async function requireOk(result){if(result.error)throw result.error;return result.data}
 function errorText(e){return e?.message||String(e)}
-async function loadAll(){await Promise.all([loadFood(),loadWorkouts(),loadMetrics(),loadNotes(),loadDashboard()])}
+async function loadAll(){await Promise.all([loadFood(),loadWorkouts(),loadMetrics(),loadNotes(),loadDashboard(),window.loadTrainingProgrammes?window.loadTrainingProgrammes():Promise.resolve()])}
 async function loadDashboard(){
  const todayKey=today();
  const start=new Date();start.setDate(start.getDate()-6);const startKey=new Date(start.getTime()-start.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -636,7 +674,21 @@ function exercisePhoto(name){
  const hit=photos.find(([keys])=>keys.some(key=>n.includes(key)));
  return hit?hit[1]:null;
 }
-async function loadWorkouts(){const {data,error}=await db.from("workout_sessions").select("*").order("workout_date",{ascending:false}).order("created_at",{ascending:false}).limit(40);if(error){$("workoutList").textContent=error.message;return}if(!data.length){$("workoutList").textContent="No workouts yet.";return}const ids=data.map(x=>x.id);const ex=await db.from("workout_exercises").select("*").in("session_id",ids).order("created_at");if(ex.error){$("workoutList").textContent=ex.error.message;return}const groups={};(ex.data||[]).forEach(e=>(groups[e.session_id]??=[]).push(e));$("workoutList").innerHTML=data.map(s=>`<div class="entry"><strong>${esc(s.workout_name)}</strong><p>${esc(s.workout_date)} · ${s.duration_minutes??"—"} min</p>${s.notes?`<p>${esc(s.notes)}</p>`:""}${(groups[s.id]||[]).map(e=>`<div class="exercise-record"><strong>${esc(e.exercise_name)}</strong>${exercisePhoto(e.exercise_name)?`<figure class="exercise-visual"><img class="exercise-photo" src="${exercisePhoto(e.exercise_name)}" alt="${esc(e.exercise_name)} exercise photograph" loading="lazy"><figcaption><span>EXERCISE GUIDE</span><b>${esc(e.exercise_name)}</b></figcaption></figure>`:""}<div class="exercise-stats"><span><b>${e.sets??"—"}</b><small>SETS</small></span><span><b>${e.reps??"—"}</b><small>REPS</small></span><span><b>${e.weight_kg??"—"} kg</b><small>WEIGHT</small></span></div>${exerciseCue(e.exercise_name)?`<p class="exercise-cue"><strong>FORM FOCUS</strong>${esc(exerciseCue(e.exercise_name))}</p>`:""}${e.weight_notes?`<p class="muted">${esc(e.weight_notes)}</p>`:""}${e.notes?`<p>${esc(e.notes)}</p>`:""}<div class="actions"><button class="secondary" data-edit-exercise="${e.id}">Edit exercise</button><button class="danger" data-delete-exercise="${e.id}">Delete exercise</button></div></div>`).join("")}<div class="actions"><button data-add-exercise="${s.id}">+ Add exercise</button><button class="secondary" data-edit-session="${s.id}">Edit workout</button><button class="danger" data-delete-session="${s.id}">Delete workout</button></div></div>`).join("")}
+async function loadWorkouts(){
+ const {data,error}=await db.from("workout_sessions").select("*").order("workout_date",{ascending:false}).order("created_at",{ascending:false}).limit(40);
+ if(error){$("workoutList").textContent=error.message;return}
+ if(!data.length){$("workoutList").textContent="No workouts yet.";return}
+ const ids=data.map(x=>x.id);
+ const ex=await db.from("workout_exercises").select("*").in("session_id",ids).order("created_at");
+ if(ex.error){$("workoutList").textContent=ex.error.message;return}
+ const exerciseIds=(ex.data||[]).map(x=>x.id);
+ const setResult=exerciseIds.length?await db.from("workout_set_logs").select("*").in("workout_exercise_id",exerciseIds).order("set_number"):{data:[],error:null};
+ if(setResult.error){$("workoutList").textContent=setResult.error.message;return}
+ const groups={},setGroups={};
+ (ex.data||[]).forEach(e=>(groups[e.session_id]??=[]).push(e));
+ (setResult.data||[]).forEach(s=>(setGroups[s.workout_exercise_id]??=[]).push(s));
+ $("workoutList").innerHTML=data.map(s=>`<div class="entry"><strong>${esc(s.workout_name)}</strong><p>${esc(s.workout_date)} · ${s.duration_minutes??"—"} min</p>${s.notes?`<p>${esc(s.notes)}</p>`:""}${(groups[s.id]||[]).map(e=>`<div class="exercise-record"><strong>${esc(e.exercise_name)}</strong>${exercisePhoto(e.exercise_name)?`<figure class="exercise-visual"><img class="exercise-photo" src="${exercisePhoto(e.exercise_name)}" alt="${esc(e.exercise_name)} exercise photograph" loading="lazy"><figcaption><span>EXERCISE GUIDE</span><b>${esc(e.exercise_name)}</b></figcaption></figure>`:""}<div class="exercise-stats"><span><b>${e.sets??"—"}</b><small>SETS</small></span><span><b>${e.reps??"—"}</b><small>REPS</small></span><span><b>${e.weight_kg??"—"} kg</b><small>WEIGHT</small></span></div>${(setGroups[e.id]||[]).length?`<p class="muted">Sets logged: ${(setGroups[e.id]||[]).map(x=>`#${x.set_number}: ${x.weight_kg??"—"} kg × ${x.reps}`).join(" · ")}</p>`:""}${exerciseCue(e.exercise_name)?`<p class="exercise-cue"><strong>FORM FOCUS</strong>${esc(exerciseCue(e.exercise_name))}</p>`:""}${e.weight_notes?`<p class="muted">${esc(e.weight_notes)}</p>`:""}${e.notes?`<p>${esc(e.notes)}</p>`:""}<div class="actions"><button class="secondary" data-edit-exercise="${e.id}">Edit exercise</button><button class="danger" data-delete-exercise="${e.id}">Delete exercise</button></div></div>`).join("")}<div class="actions"><button data-add-exercise="${s.id}">+ Add exercise</button><button class="secondary" data-edit-session="${s.id}">Edit workout</button><button class="danger" data-delete-session="${s.id}">Delete workout</button></div></div>`).join("");
+}
 function renderMetricChart(rows,key,unit,target,deltaTarget){
  const points=rows.filter(x=>x[key]!==null&&x[key]!==undefined&&Number.isFinite(Number(x[key]))).slice(0,12).reverse();
  if(!points.length){$(target).innerHTML="<p class='muted'>Add measurements to see your trend.</p>";$(deltaTarget).textContent="—";return}
@@ -673,7 +725,7 @@ async function exportHealthBackup(){
  const button=$("healthBackup"),out=$("backupStatus");
  button.disabled=true;out.textContent="Preparing your private backup…";out.classList.remove("hidden");
  try{
-  const tables=["food_entries","workout_sessions","workout_exercises","body_metrics","daily_notes"];
+  const tables=["food_entries","workout_sessions","workout_exercises","workout_set_logs","training_programs","training_program_days","training_program_exercises","body_metrics","daily_notes"];
   const backup={app:"Macrae Health",formatVersion:1,exportedAt:new Date().toISOString(),account:(await db.auth.getUser()).data.user?.email||null,data:{}};
   for(const table of tables){
    let rows=[],from=0,batch;
