@@ -139,5 +139,4 @@
     }catch(err){showStatus("Action could not be completed: "+err.message);}
   });
   window.loadTrainingProgrammes=loadProgrammes;
-  document.addEventListener("DOMContentLoaded",()=>{const old=window.loadAll; if(typeof old==="function"&&!old.__programmesWrapped){window.loadAll=async()=>{await old();await loadProgrammes();};window.loadAll.__programmesWrapped=true;}});
 })();
