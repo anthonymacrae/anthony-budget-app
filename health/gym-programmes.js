@@ -21,7 +21,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const db = () => window.db || window.macraeDb || null;
-  let currentProgram = null, currentDay = null, currentSession = null, currentExerciseRows = [];
+  let currentProgram = null, currentDay = null, currentSession = null, currentExerciseRows = [], currentStartedAt = null;
   function showStatus(message){const el=$("programmeStatus");if(el){el.textContent=message;el.classList.remove("hidden");}}
   function parseReps(value){const m=String(value??"8").match(/(\d+)\s*(?:-|–|to)\s*(\d+)?/i);return m?{min:Number(m[1]),max:Number(m[2]||m[1])}:{min:Number(value)||8,max:Number(value)||8};}
   function normaliseProgram(raw){
@@ -52,7 +52,7 @@
     const client=db();
     const q=await client.from("training_programs").select("id").limit(1);
     if(q.error) throw q.error;
-    if(!q.data?.length){await saveProgram(SAMPLE,"photo_import");}
+    if(!q.data?.length){await saveProgram(SAMPLE,"photo");}
   }
   async function loadProgrammes(){
     const client=db(); if(!client || !$("programmeList")) return;
@@ -87,7 +87,7 @@
     const {data:day,error}=await client.from("training_program_days").select("*").eq("id",dayId).single();if(error)throw error;
     const {data:exercises,error:exError}=await client.from("training_program_exercises").select("*").eq("program_day_id",dayId).order("sort_order");if(exError)throw exError;
     const {data:session,error:sessionError}=await client.from("workout_sessions").insert({workout_date:new Date().toISOString().slice(0,10),workout_name:day.title,duration_minutes:null,notes:"Started from training programme: "+programId,program_id:programId,program_day_id:dayId}).select().single();if(sessionError)throw sessionError;
-    currentSession=session;currentDay=day;
+    currentSession=session;currentDay=day;currentStartedAt=Date.now();
     currentExerciseRows=[];
     for(const e of exercises){
       const old=await client.from("workout_exercises").select("id,weight_kg,created_at").eq("exercise_name",e.exercise_name).order("created_at",{ascending:false}).limit(1);
@@ -115,7 +115,7 @@
   async function finishWorkout(){
     if(!currentSession)return;
     const client=db();
-    const {error}=await client.from("workout_sessions").update({duration_minutes:null}).eq("id",currentSession.id);if(error)throw error;
+    const duration=Math.max(1,Math.round((Date.now()-(currentStartedAt||Date.now()))/60000));const {error}=await client.from("workout_sessions").update({duration_minutes:duration}).eq("id",currentSession.id);if(error)throw error;
     $("activeWorkoutPanel").classList.add("hidden");currentSession=null;currentDay=null;currentExerciseRows=[];
     showStatus("Workout saved. Your set records are in your workout history.");
     if(typeof window.loadAll==="function") await window.loadAll();
