@@ -31,10 +31,10 @@
       return {title:String(d.title||"Day "+(i+1)),emphasis:["strength","hypertrophy","endurance","mixed"].includes(String(d.emphasis).toLowerCase())?String(d.emphasis).toLowerCase():"mixed",focus:String(d.focus||""),exercises:d.exercises.map((e,j)=>{const r=parseReps(e.reps??e.reps_min??8);return {name:String(e.name||e.exercise_name||"").trim(),sets:Number(e.sets)||3,reps_min:Number(e.reps_min)||r.min,reps_max:Number(e.reps_max)||r.max,rest_seconds:Number(e.rest_seconds)||null,notes:String(e.notes||"") ,sort_order:j};}).filter(e=>e.name) };
     })};
   }
-  async function saveProgram(raw, source="manual"){
+  async function saveProgram(raw, source="manual", active=false){
     const client=db(); if(!client) throw new Error("App database is not ready.");
     const p=normaliseProgram(raw);
-    const inserted=await client.from("training_programs").insert({name:p.name,description:p.description||null,source_type:source,is_active:false}).select().single();
+    const inserted=await client.from("training_programs").insert({name:p.name,description:p.description||null,source_type:source,is_active:active}).select().single();
     if(inserted.error) throw inserted.error;
     try{
       for(let i=0;i<p.days.length;i++){
@@ -52,7 +52,7 @@
     const client=db();
     const q=await client.from("training_programs").select("id").limit(1);
     if(q.error) throw q.error;
-    if(!q.data?.length){await saveProgram(SAMPLE,"photo");}
+    if(!q.data?.length){await saveProgram(SAMPLE,"photo",true);}
   }
   async function loadProgrammes(){
     const client=db(); if(!client || !$("programmeList")) return;
@@ -60,7 +60,7 @@
       await ensureStarterProgram();
       const {data,error}=await client.from("training_programs").select("*").order("created_at",{ascending:false});
       if(error) throw error;
-      const active=data.find(p=>p.is_active); currentProgram=active||data[0]||null;
+      let active=data.find(p=>p.is_active); if(!active&&data.length){const activate=await client.from("training_programs").update({is_active:true}).eq("id",data[0].id);if(activate.error)throw activate.error;data[0].is_active=true;active=data[0];} currentProgram=active||data[0]||null;
       $("programmeSummary").innerHTML='<div class="tile"><span>Saved programmes</span><strong>'+data.length+'</strong><span>Your routine library</span></div><div class="tile"><span>Active programme</span><strong style="font-size:1rem">'+esc(currentProgram?.name||"None")+'</strong><span>One active at a time</span></div>';
       $("programmeList").innerHTML=data.length?data.map(p=>'<div class="program-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3>'+esc(p.name)+'</h3><div class="muted">'+esc(p.description||"")+'</div></div>'+(p.is_active?'<span class="badge">ACTIVE</span>':'')+'</div><div class="actions"><button class="secondary" data-open-program="'+p.id+'">View days</button>'+(p.is_active?'':'<button data-activate-program="'+p.id+'">Make active</button>')+'<button class="danger" data-delete-program="'+p.id+'">Delete</button></div></div>').join(""):"No programmes saved yet.";
       if(currentProgram) await openProgram(currentProgram.id);
@@ -92,9 +92,15 @@
     for(const e of exercises){
       const old=await client.from("workout_exercises").select("id,weight_kg,created_at").eq("exercise_name",e.exercise_name).order("created_at",{ascending:false}).limit(1);
       const previous=old.data?.[0]?.weight_kg??null;
+      let suggested=previous;
+      if(old.data?.[0]?.id&&previous!==null){
+        const priorSets=await client.from("workout_set_logs").select("reps,weight_kg").eq("workout_exercise_id",old.data[0].id).order("set_number");
+        const prior=priorSets.data||[];
+        if(prior.length>=e.sets&&prior.slice(0,e.sets).every(x=>Number(x.reps)>=e.reps_max)) suggested=Math.round((Number(previous)*1.025)/0.5)*0.5;
+      }
       const saved=await client.from("workout_exercises").insert({session_id:session.id,exercise_name:e.exercise_name,sets:e.sets,reps:e.reps_max,weight_kg:previous,notes:"Programme target: "+e.sets+" sets × "+e.reps_min+"–"+e.reps_max+" reps",program_exercise_id:e.id}).select().single();
       if(saved.error)throw saved.error;
-      currentExerciseRows.push({definition:e,record:saved.data,previous});
+      currentExerciseRows.push({definition:e,record:saved.data,previous,suggested});
     }
     renderActiveWorkout();
     showStatus("Workout started. Log each set as you complete it.");
@@ -102,13 +108,15 @@
   function renderActiveWorkout(){
     $("activeWorkoutPanel").classList.remove("hidden");
     $("activeWorkoutHeading").textContent=currentDay.title+" · "+currentSession.workout_date;
-    $("activeWorkoutExercises").innerHTML=currentExerciseRows.map(({definition:e,record:r,previous})=>'<div class="program-day"><strong>'+esc(e.exercise_name)+'</strong><div class="muted">'+e.sets+' sets · '+e.reps_min+(e.reps_max!==e.reps_min?"–"+e.reps_max:"")+' reps'+(previous!==null?' · last weight '+previous+' kg':'')+'</div>'+Array.from({length:e.sets},(_,i)=>'<div class="set-row"><strong>Set '+(i+1)+'</strong><div><label>Weight kg</label><input type="number" min="0" step=".25" id="w-'+r.id+'-'+(i+1)+'" value="'+(previous??"")+'"></div><div><label>Reps</label><input type="number" min="1" step="1" id="r-'+r.id+'-'+(i+1)+'" value="'+e.reps_max+'"></div><button class="secondary" data-save-set="'+r.id+'" data-set-number="'+(i+1)+'">Save</button></div>').join("")+'</div>').join("");
+    $("activeWorkoutExercises").innerHTML=currentExerciseRows.map(({definition:e,record:r,previous,suggested})=>'<div class="program-day"><strong>'+esc(e.exercise_name)+'</strong><div class="muted">'+e.sets+' sets · '+e.reps_min+(e.reps_max!==e.reps_min?"–"+e.reps_max:"")+' reps'+(previous!==null?' · last '+previous+' kg · suggested '+(suggested??previous)+' kg':'')+'</div>'+Array.from({length:e.sets},(_,i)=>'<div class="set-row"><strong>Set '+(i+1)+'</strong><div><label>Weight kg</label><input type="number" min="0" step=".25" id="w-'+r.id+'-'+(i+1)+'" value="'+(suggested??"")+'"></div><div><label>Reps</label><input type="number" min="1" step="1" id="r-'+r.id+'-'+(i+1)+'" value="'+e.reps_max+'"></div><button class="secondary" data-save-set="'+r.id+'" data-set-number="'+(i+1)+'">Save</button></div>').join("")+'</div>').join("");
   }
   async function saveSet(exerciseId,setNumber){
     const client=db(),weight=$("w-"+exerciseId+"-"+setNumber).value,reps=$("r-"+exerciseId+"-"+setNumber).value;
     if(!reps||Number(reps)<1)throw new Error("Enter the repetitions completed.");
     const result=await client.from("workout_set_logs").upsert({workout_exercise_id:exerciseId,set_number:setNumber,reps:Number(reps),weight_kg:weight===""?null:Number(weight),completed_at:new Date().toISOString()},{onConflict:"workout_exercise_id,set_number"});
     if(result.error)throw result.error;
+    const exerciseUpdate=await client.from("workout_exercises").update({weight_kg:weight===""?null:Number(weight),reps:Number(reps)}).eq("id",exerciseId);
+    if(exerciseUpdate.error)throw exerciseUpdate.error;
     const ex=currentExerciseRows.find(x=>x.record.id===exerciseId);
     if(ex){const all=await client.from("workout_set_logs").select("set_number,reps,weight_kg").eq("workout_exercise_id",exerciseId);const rows=all.data||[];if(rows.length===ex.definition.sets&&rows.every(x=>x.reps>=ex.definition.reps_max)){const max=Math.max(...rows.map(x=>Number(x.weight_kg)||0));showStatus("Set saved. All target reps achieved — next time consider a small increase from "+max+" kg if technique stayed controlled.");}else showStatus("Set "+setNumber+" saved.");}
   }
