@@ -572,7 +572,7 @@ main{max-width:960px!important;padding-top:20px!important}
 <script>
 const SUPABASE_URL="https://brxzhounjfdzvnknjcrp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Q-LEihnWW7iDKmU0xROiNg_GdyxyubF";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);\nwindow.macraeDb=db;
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const val=id=>$(id).value.trim();
@@ -584,7 +584,7 @@ function setAuth(on,user){$("auth").classList.toggle("hidden",on);$("app").class
 function setDefaults(){["foodDate","workoutDate","measurementDate","noteDate"].forEach(id=>$(id).value=today())}
 async function requireOk(result){if(result.error)throw result.error;return result.data}
 function errorText(e){return e?.message||String(e)}
-async function loadAll(){await Promise.all([loadFood(),loadWorkouts(),loadMetrics(),loadNotes(),loadDashboard()])}
+async function loadAll(){await Promise.all([loadFood(),loadWorkouts(),loadMetrics(),loadNotes(),loadDashboard(),window.loadTrainingProgrammes?window.loadTrainingProgrammes():Promise.resolve()])}
 async function loadDashboard(){
  const todayKey=today();
  const start=new Date();start.setDate(start.getDate()-6);const startKey=new Date(start.getTime()-start.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -710,7 +710,7 @@ async function exportHealthBackup(){
  const button=$("healthBackup"),out=$("backupStatus");
  button.disabled=true;out.textContent="Preparing your private backup…";out.classList.remove("hidden");
  try{
-  const tables=["food_entries","workout_sessions","workout_exercises","body_metrics","daily_notes"];
+  const tables=["food_entries","workout_sessions","workout_exercises","workout_set_logs","training_programs","training_program_days","training_program_exercises","body_metrics","daily_notes"];
   const backup={app:"Macrae Health",formatVersion:1,exportedAt:new Date().toISOString(),account:(await db.auth.getUser()).data.user?.email||null,data:{}};
   for(const table of tables){
    let rows=[],from=0,batch;
